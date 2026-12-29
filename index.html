@@ -1513,9 +1513,11 @@ const roleData = {
       "Final AI-use report"
     ],
     tools: [
-      { name: "GitHub Projects", url: "https://github.com/features/issues" },
-      { name: "draw.io (diagrams)", url: "https://app.diagrams.net/" },
-      { name: "Markdown for wiki pages", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" }
+      { name: "GitHub Issues", url: "https://docs.github.com/en/issues", what: "where every ticket (task, bug, decision) lives" },
+      { name: "GitHub Projects (board)", url: "https://github.com/features/issues", what: "the Kanban board — To Do / In Progress / Done — built from your Issues" },
+      { name: "GitHub Wiki", url: "https://docs.github.com/en/communities/documenting-your-project-with-wikis", what: "your team's shared documents: stand-ups, decisions log, risk register, retros" },
+      { name: "Markdown", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax", what: "the simple text format used for all wiki pages, Issues and PR descriptions" },
+      { name: "draw.io", url: "https://app.diagrams.net/", what: "free in-browser tool for architecture diagrams (export PNG, drop in wiki)" }
     ],
     tutorials: [
       { name: "PM Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/PM-Templates", desc: "Stand-up, status report, decision log, risk register, sprint retro" },
@@ -1543,11 +1545,14 @@ const roleData = {
       "README section: how to run the API locally"
     ],
     tools: [
-      { name: "VS Code", url: "https://code.visualstudio.com/" },
-      { name: "FastAPI", url: "https://fastapi.tiangolo.com/" },
-      { name: "SQLite", url: "https://sqlite.org/index.html" },
-      { name: "DB Browser for SQLite", url: "https://sqlitebrowser.org/" },
-      { name: "Postman (API testing)", url: "https://www.postman.com/" }
+      { name: "VS Code", url: "https://code.visualstudio.com/", what: "code editor — where you write and run Python" },
+      { name: "Python 3.11+", url: "https://www.python.org/", what: "the language FastAPI is written in; you need it installed to run the server" },
+      { name: "FastAPI", url: "https://fastapi.tiangolo.com/", what: "Python framework that turns your functions into HTTP endpoints (your API)" },
+      { name: "Uvicorn", url: "https://www.uvicorn.org/", what: "the server that actually runs FastAPI — the command `uvicorn main:app --reload`" },
+      { name: "SQLite", url: "https://sqlite.org/index.html", what: "single-file database — one `.db` file on disk, no server to set up" },
+      { name: "DB Browser for SQLite", url: "https://sqlitebrowser.org/", what: "GUI app to open the `.db` file and look at your tables" },
+      { name: "Postman", url: "https://www.postman.com/", what: "send HTTP requests to your API and see what it returns — test endpoints without a frontend" },
+      { name: "Swagger UI (built into FastAPI)", url: "https://swagger.io/tools/swagger-ui/", what: "auto-generated docs page at `/docs` — try endpoints right in the browser" }
     ],
     tutorials: [
       { name: "BE Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/BE-Templates", desc: "Copy-paste: endpoint stubs, README sections, PR descriptions" },
@@ -1575,10 +1580,12 @@ const roleData = {
       "Pull request reviews on the other FE's code"
     ],
     tools: [
-      { name: "VS Code", url: "https://code.visualstudio.com/" },
-      { name: "Live Server extension", url: "https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer" },
-      { name: "Figma (wireframes)", url: "https://www.figma.com/" },
-      { name: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools/" }
+      { name: "VS Code", url: "https://code.visualstudio.com/", what: "code editor — where you write HTML, CSS and JS" },
+      { name: "HTML + CSS + JavaScript", url: "https://developer.mozilla.org/en-US/docs/Learn", what: "the three languages of every web page — no frameworks allowed" },
+      { name: "Live Server (VS Code extension)", url: "https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer", what: "opens your page in a browser and auto-refreshes every time you save" },
+      { name: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools/", what: "open with F12 — inspect the HTML, read console errors, see network requests to your API" },
+      { name: "Fetch API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API", what: "the JavaScript built-in you use to call the BE's endpoints from the page" },
+      { name: "Figma or Excalidraw", url: "https://excalidraw.com/", what: "draw wireframes before coding (Excalidraw is simplest — free, no account)" }
     ],
     tutorials: [
       { name: "FE Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/FE-Templates", desc: "Copy-paste: page skeleton, fetch with error handling, POST with form" },
@@ -1606,10 +1613,11 @@ const roleData = {
       "Cross-team test report (delivered to another team in session 10)"
     ],
     tools: [
-      { name: "GitHub Issues", url: "https://docs.github.com/en/issues" },
-      { name: "Postman or Insomnia (API testing)", url: "https://www.postman.com/" },
-      { name: "Swagger UI (FastAPI's auto-docs)", url: "https://swagger.io/tools/swagger-ui/" },
-      { name: "Google Sheets or Excel (regression checklist)", url: "#" }
+      { name: "GitHub Issues", url: "https://docs.github.com/en/issues", what: "where you file every bug, with Assignees and labels" },
+      { name: "Postman", url: "https://www.postman.com/", what: "send requests to the BE's API and check what comes back — your main testing tool" },
+      { name: "Swagger UI (FastAPI's auto-docs)", url: "https://swagger.io/tools/swagger-ui/", what: "the auto-generated `/docs` page in the BE — try every endpoint from the browser" },
+      { name: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools/", what: "F12 → Network tab to see what the FE actually sends; Console tab to see errors" },
+      { name: "Google Sheets or Excel", url: "#", what: "your regression checklist — one row per feature, re-tick after every sprint" }
     ],
     tutorials: [
       { name: "QA Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/QA-Templates", desc: "Copy-paste formats: bug Issue, test case, regression row, cross-team report" },
@@ -1671,9 +1679,15 @@ document.querySelectorAll('.role-card').forEach(card => {
       <div class="sub-h">Artefacts you produce (graded)</div>
       <ul>${d.artefacts.map(r => `<li>${r}</li>`).join('')}</ul>
       <div class="sub-h">Tools you'll use</div>
-      <div class="tool-list" style="margin-top:4px">
-        ${d.tools.map(t => t.url !== '#' ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : `<span style="color:var(--text-dim)">${t.name}</span>`).join('')}
-      </div>
+      <ul class="link-list">
+        ${d.tools.map(t => {
+          const nameHtml = t.url !== '#'
+            ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>`
+            : `<strong>${t.name}</strong>`;
+          const whatHtml = t.what ? `<span class="link-desc">${t.what}</span>` : '';
+          return `<li>${nameHtml}${whatHtml}</li>`;
+        }).join('')}
+      </ul>
       <div class="sub-h">Tutorials &amp; references</div>
       <ul class="link-list">
         ${d.tutorials.map(t => `<li><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>${t.desc ? `<span class="link-desc">${t.desc}</span>` : ''}</li>`).join('')}
