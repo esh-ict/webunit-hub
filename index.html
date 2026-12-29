@@ -95,26 +95,52 @@ a:hover { text-decoration: underline; }
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   backdrop-filter: saturate(180%) blur(8px);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
 }
 .topbar-inner {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   padding: 12px 16px;
   max-width: 1080px;
   margin: 0 auto;
 }
-.brand { font-weight: 700; font-size: 15px; color: var(--text); }
+.brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .brand .brand-tag { color: var(--text-faint); font-weight: 500; margin-left: 6px; }
-nav.top-nav { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; }
+nav.top-nav {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  min-width: 0;
+}
+nav.top-nav::-webkit-scrollbar { display: none; }
 nav.top-nav a {
   color: var(--text-dim);
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
 }
-nav.top-nav a:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+nav.top-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+nav.top-nav a:active { transform: translateY(1px); }
 .theme-toggle {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -1492,6 +1518,7 @@ const roleData = {
       { name: "Markdown for wiki pages", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" }
     ],
     tutorials: [
+      { name: "PM Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/PM-Templates", desc: "Stand-up, status report, decision log, risk register, sprint retro" },
       { name: "GitHub Projects Quickstart", url: "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects", desc: "Setting up the board, adding tickets, moving columns" },
       { name: "Writing good acceptance criteria", url: "https://www.atlassian.com/agile/project-management/user-stories", desc: "Atlassian guide to the 'As a user, I want... so that...' format" },
       { name: "What is Agile?", url: "https://www.atlassian.com/agile", desc: "Short intro to the workflow you're running" }
@@ -1523,6 +1550,7 @@ const roleData = {
       { name: "Postman (API testing)", url: "https://www.postman.com/" }
     ],
     tutorials: [
+      { name: "BE Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/BE-Templates", desc: "Copy-paste: endpoint stubs, README sections, PR descriptions" },
       { name: "FastAPI official tutorial", url: "https://fastapi.tiangolo.com/tutorial/", desc: "The one tutorial you must read. Start with 'First Steps' through 'Request Body'." },
       { name: "FastAPI + SQLite (official)", url: "https://fastapi.tiangolo.com/tutorial/sql-databases/", desc: "Connecting your API to a SQLite file" },
       { name: "SQL injection explained (OWASP)", url: "https://owasp.org/www-community/attacks/SQL_Injection", desc: "Why you MUST use parameterised queries" },
@@ -1553,6 +1581,7 @@ const roleData = {
       { name: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools/" }
     ],
     tutorials: [
+      { name: "FE Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/FE-Templates", desc: "Copy-paste: page skeleton, fetch with error handling, POST with form" },
       { name: "MDN: Using fetch", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", desc: "The one JS feature you'll use most — how to call an API from the browser" },
       { name: "MDN: HTML forms guide", url: "https://developer.mozilla.org/en-US/docs/Learn/Forms", desc: "Every input, form submission, validation" },
       { name: "MDN: async / await", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Promises", desc: "How fetch() returns results you can wait for" },
@@ -1583,11 +1612,26 @@ const roleData = {
       { name: "Google Sheets or Excel (regression checklist)", url: "#" }
     ],
     tutorials: [
+      { name: "QA Templates (on the wiki)", url: "https://github.com/esh-ict/webunit-hub/wiki/QA-Templates", desc: "Copy-paste formats: bug Issue, test case, regression row, cross-team report" },
       { name: "How to write a good bug report", url: "https://www.browserstack.com/guide/how-to-write-a-bug-report", desc: "The structure teachers (and devs) expect" },
       { name: "What is regression testing?", url: "https://www.browserstack.com/guide/regression-testing", desc: "Why you re-run old tests after every fix" },
       { name: "Testing edge cases (practical examples)", url: "https://en.wikipedia.org/wiki/Edge_case", desc: "How to think about unusual inputs" },
       { name: "Writing test scenarios from a spec", url: "https://www.guru99.com/test-scenario.html", desc: "From a contract/spec to a numbered test list" }
-    ]
+    ],
+    extra: `<div class="sub-h">Who to assign on an Issue</div>
+      <div style="overflow-x:auto; background:var(--surface-2); border-radius:var(--radius-sm); margin-top:4px;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px">
+          <thead>
+            <tr><th style="text-align:left; padding:8px 12px; background:var(--accent-soft); color:var(--accent); font-size:11px; text-transform:uppercase;">When</th><th style="text-align:left; padding:8px 12px; background:var(--accent-soft); color:var(--accent); font-size:11px; text-transform:uppercase;">Assign</th></tr>
+          </thead>
+          <tbody>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:8px 12px"><strong>Test scenario</strong> (week 3, before code)</td><td style="padding:8px 12px">Both BEs (BE tests), both FEs (FE tests), or all four (integration)</td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:8px 12px"><strong>Bug in specific code</strong> (after code exists)</td><td style="padding:8px 12px">The specific dev who committed it</td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:8px 12px"><strong>Contract mismatch</strong> (BE vs FE disagree)</td><td style="padding:8px 12px">Both BEs + both FEs + PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-dim); margin-top:8px; font-style:italic">Use GitHub's <strong>Assignees</strong> field (not @mentions in the body). Assignees get notifications AND the Issue shows in their "assigned to me" view.</p>`
   },
   joint: {
     title: "Joint PM / QA (5-person teams)",
@@ -1634,6 +1678,7 @@ document.querySelectorAll('.role-card').forEach(card => {
       <ul class="link-list">
         ${d.tutorials.map(t => `<li><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>${t.desc ? `<span class="link-desc">${t.desc}</span>` : ''}</li>`).join('')}
       </ul>
+      ${d.extra || ''}
     `;
     roleDetail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
@@ -1728,6 +1773,7 @@ document.querySelectorAll('.timeline-item').forEach(item => {
 
 // ===== FAQ =====
 const faqData = [
+  { q: "Who do I assign on a GitHub Issue (as QA)?", a: "Depends on the kind of Issue. Test scenario written in week 3 before any code exists → assign the whole pair (both BEs for a BE test, both FEs for a FE test, all four for integration). Bug in specific code that already exists → assign the dev who committed it. Contract mismatch where BE and FE disagree on format → assign both BEs + both FEs + PM. See the QA role card for the full table. Always use GitHub's Assignees field, not @mentions in the body." },
   { q: "My FastAPI server won't start. It says 'port already in use'.", a: "Something else is already running on port 8000. Either close the previous process (terminal: Ctrl+C in the window that started it), or run uvicorn with --port 8001 instead." },
   { q: "My fetch() call works but shows CORS errors in the console.", a: "FastAPI needs CORS enabled for the browser to talk to it. The starter repo already includes this — if you removed it, add back the CORSMiddleware block from main.py." },
   { q: "The other dev merged something and now my branch won't merge.", a: "That's a merge conflict. Pull the latest main into your branch (git pull origin main), open the conflicting files in VS Code — it shows both versions. Pick which lines to keep, save, commit, push again." },
