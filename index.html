@@ -981,11 +981,25 @@ git push -u origin feat/my-work
 <section id="vocab">
   <h2>Vocabulary</h2>
   <p class="section-lead">
-    Search for any term you've seen in a teammate's message. Full list — ~22 terms. You don't need to memorise them, just recognise them.
+    Definitions of every technical term used in the project — ~22 terms grouped by area.
+    The vocabulary lives on the <strong>wiki</strong> so you can add new terms yourself as you discover them.
   </p>
 
-  <input type="text" class="vocab-search" id="vocabSearch" placeholder="Search terms… (e.g. 'contract', 'PR', 'JSON')">
-  <div id="vocabList"></div>
+  <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="width: 40px; height: 40px; background: var(--accent-soft); color: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700;">📖</div>
+      <div>
+        <div style="font-weight: 600; font-size: 15px;">Vocabulary · on the wiki</div>
+        <div style="color: var(--text-dim); font-size: 13px;">22 terms, grouped by area · editable by any teammate</div>
+      </div>
+    </div>
+    <div>
+      <a href="https://github.com/esh-ict/webunit-hub/wiki/Vocabulary" target="_blank" rel="noopener" style="display: inline-block; background: var(--accent); color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 14px;">Open the Vocabulary wiki →</a>
+    </div>
+    <div style="color: var(--text-dim); font-size: 12.5px; margin-top: 4px;">
+      Tip: on the wiki page, use <kbd style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; font-family: 'JetBrains Mono', monospace; font-size: 11px;">Ctrl+F</kbd> (or <kbd style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px; font-family: 'JetBrains Mono', monospace; font-size: 11px;">Cmd+F</kbd> on Mac) to search for a term.
+    </div>
+  </div>
 </section>
 
 <!-- FAQ -->
@@ -1579,81 +1593,6 @@ timelineEl.innerHTML = timelineData.map((t, i) => `
 `).join('');
 document.querySelectorAll('.timeline-item').forEach(item => {
   item.addEventListener('click', () => item.classList.toggle('open'));
-});
-
-// ===== Vocabulary =====
-const vocabData = [
-  { cat:"How the web works", terms:[
-    { term:"Client", defn:"A program that asks for something (usually a browser running your front-end).", ex:"Chrome opening a web page." },
-    { term:"Server", defn:"A program that answers requests from clients. Your back-end is a server.", ex:"FastAPI running on your laptop at http://127.0.0.1:8000" },
-    { term:"HTTP", defn:"The language clients and servers use to talk — just text sent between programs.", ex:"GET /subjects HTTP/1.1" },
-    { term:"HTTP method", defn:"What kind of action: GET (read), POST (create), PUT (update), DELETE (remove).", ex:"GET /groups retrieves groups; POST /groups creates one." },
-    { term:"Request", defn:"Something the client sends to the server — method, URL, sometimes data.", ex:"" },
-    { term:"Response", defn:"What the server sends back — status code and usually some data.", ex:"" },
-    { term:"Status code", defn:"3-digit number in a response. 200=OK, 201=created, 400=bad request, 404=not found, 500=server crashed.", ex:"" },
-    { term:"JSON", defn:"Data format between client and server — looks like Python dictionaries.", ex:'{"name": "Physics", "max_members": 5}' }
-  ]},
-  { cat:"API concepts", terms:[
-    { term:"API", defn:"The set of URLs your back-end offers. In this project, your FastAPI server IS the API.", ex:"" },
-    { term:"Endpoint", defn:"One specific URL + method in your API. Each endpoint does one thing.", ex:"GET /groups/5/members is one endpoint." },
-    { term:"Parameter", defn:"A value you pass to an endpoint — in the URL, after a ?, or in the JSON body.", ex:"In GET /groups/5, the '5' is a path parameter." },
-    { term:"Swagger UI", defn:"The auto-generated API docs page FastAPI creates. Lists every endpoint. In our project, this IS the Contract.", ex:"http://127.0.0.1:8000/docs" }
-  ]},
-  { cat:"Process", terms:[
-    { term:"Contract", defn:"Written agreement between BE and FE about every endpoint — URL, method, inputs, outputs. Lets both sides build in parallel.", ex:"" },
-    { term:"Sprint", defn:"A short, focused period of work with a clear goal.", ex:"Sessions 4-5 and 7-8 are sprints in this project." },
-    { term:"Agile", defn:"Software-development style: build small working pieces quickly, get feedback, adjust.", ex:"" },
-    { term:"Stand-up", defn:"5-min meeting at the start of a session: what I did, what I will do, what's blocking me.", ex:"" },
-    { term:"Kanban board", defn:"Board with columns 'To Do', 'In Progress', 'Done'. Tickets move across. We use GitHub Projects.", ex:"" },
-    { term:"Ticket (Issue)", defn:"One unit of work on the Kanban board. Small enough to finish in 1-2 sessions.", ex:"Ticket: 'Add POST /groups endpoint'" },
-    { term:"Backlog", defn:"Tickets not yet started — 'To Do' + future. Prioritised by the PM.", ex:"" },
-    { term:"DOR", defn:"Definition of Ready — checklist a ticket must pass BEFORE a dev starts on it.", ex:"" },
-    { term:"DOD", defn:"Definition of Done — checklist a ticket must pass BEFORE moving to 'Done'.", ex:"" }
-  ]},
-  { cat:"GitHub & code", terms:[
-    { term:"Repository (repo)", defn:"Folder of code tracked by Git. Each team has one repo on GitHub.", ex:"" },
-    { term:"Commit", defn:"Saved snapshot of your code at a point in time. Commit often.", ex:"" },
-    { term:"Branch", defn:"Separate line of work. You make a branch to build a feature without affecting main.", ex:"" },
-    { term:"Pull Request (PR)", defn:"A request to merge your branch into main. The other dev reviews your code in the PR.", ex:"" },
-    { term:"Code review", defn:"The other dev reads your PR, comments, approves or asks for changes. Every PR needs one peer review in this project.", ex:"" },
-    { term:"Merge", defn:"Combining two branches so their changes are together. We merge feature branches into main after review.", ex:"" },
-    { term:"Main branch", defn:"The branch that holds the 'real' version of the code. Nobody pushes to main directly — all changes go through PRs.", ex:"" }
-  ]},
-  { cat:"Testing & QA", terms:[
-    { term:"Test case", defn:"A specific thing to check, with expected result.", ex:"POST /groups with missing name should return 400." },
-    { term:"Bug", defn:"The product doesn't do what it should. Bug report says what happened, what should have happened, and how to reproduce it.", ex:"" },
-    { term:"Edge case", defn:"A rare, unusual, or boundary condition.", ex:"Joining a group already at max members." },
-    { term:"Regression testing", defn:"Re-running old tests after a fix to make sure the fix didn't break anything else.", ex:"" },
-    { term:"Cross-team testing", defn:"Your QA tests another team's finished product. Session 10.", ex:"" }
-  ]}
-];
-
-const vocabListEl = document.getElementById('vocabList');
-vocabListEl.innerHTML = vocabData.map(c =>
-  `<div class="vocab-category">
-    <h3>${c.cat}</h3>
-    ${c.terms.map(t => `
-      <div class="vocab-item" data-search="${(t.term + ' ' + t.defn).toLowerCase()}">
-        <span class="term">${t.term}</span>
-        <span class="defn">— ${t.defn}</span>
-        ${t.ex ? `<span class="ex">Example: ${t.ex}</span>` : ''}
-      </div>
-    `).join('')}
-  </div>`
-).join('');
-
-const vocabSearch = document.getElementById('vocabSearch');
-vocabSearch.addEventListener('input', () => {
-  const q = vocabSearch.value.trim().toLowerCase();
-  document.querySelectorAll('.vocab-item').forEach(item => {
-    const match = !q || item.getAttribute('data-search').includes(q);
-    item.classList.toggle('hidden', !match);
-  });
-  // Hide categories with no visible items
-  document.querySelectorAll('.vocab-category').forEach(cat => {
-    const visibleCount = cat.querySelectorAll('.vocab-item:not(.hidden)').length;
-    cat.style.display = visibleCount === 0 ? 'none' : '';
-  });
 });
 
 // ===== FAQ =====
