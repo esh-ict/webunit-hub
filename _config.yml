@@ -1,0 +1,4 @@
+# GitHub Pages serves the /docs folder as a Jekyll site by default.
+# We're publishing a plain HTML file, so we disable Jekyll processing.
+# This lets index.html be served exactly as written, with no Markdown wrapping.
+theme: null

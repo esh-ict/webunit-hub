@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Group Finder — Project Hub</title>
+<meta name="claude:search" content="S7 ICT B-project hub for the Study Group Finder web application. A single-page reference for students: interactive swimlane showing how one endpoint moves through PM, back-end, front-end and QA roles; role cards with responsibilities, tools and tutorials; the Contract, Definition of Ready and Definition of Done; a 13-session timeline; GitHub essentials and vocabulary. Covers FastAPI, vanilla JS, SQLite, GitHub Projects.">
+<meta name="description" content="S7 ICT B-project hub: roles, workflow, contract, timeline and resources for the Study Group Finder web application.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --text: #0f172a;
+  --text-dim: #475569;
+  --text-faint: #94a3b8;
+  --border: #e5e7eb;
+  --accent: #2E5090;
+  --accent-soft: #e4ecf7;
+  --pm: #7c3aed;
+  --be: #2563eb;
+  --fe: #059669;
+  --qa: #ea580c;
+  --wiki: #475569;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.04);
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1020;
+    --surface: #111827;
+    --surface-2: #1f2937;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-faint: #64748b;
+    --border: #334155;
+    --accent: #60a5fa;
+    --accent-soft: #1e3a5f;
+    --pm: #a78bfa;
+    --be: #60a5fa;
+    --fe: #34d399;
+    --qa: #fb923c;
+    --wiki: #94a3b8;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-faint: #64748b;
+  --border: #334155;
+  --accent: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --pm: #a78bfa;
+  --be: #60a5fa;
+  --fe: #34d399;
+  --qa: #fb923c;
+  --wiki: #94a3b8;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(8px);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.brand { font-weight: 700; font-size: 15px; color: var(--text); }
+.brand .brand-tag { color: var(--text-faint); font-weight: 500; margin-left: 6px; }
+nav.top-nav { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; }
+nav.top-nav a {
+  color: var(--text-dim);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+nav.top-nav a:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+.theme-toggle {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.theme-toggle:hover { background: var(--border); color: var(--text); }
+
+/* ===== Hero ===== */
+.hero {
+  padding: 56px 0 24px;
+  text-align: left;
+}
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+.hero .subtitle {
+  color: var(--text-dim);
+  font-size: 17px;
+  margin: 0 0 20px;
+  max-width: 720px;
+}
+.hero .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+.chip-accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* ===== Section ===== */
+section {
+  padding: 48px 0 16px;
+  scroll-margin-top: 80px;
+}
+section > h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+}
+section > .section-lead {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin: 0 0 24px;
+  max-width: 720px;
+}
+
+/* ===== Swimlane diagram ===== */
+.swimlane-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+.swimlane-note {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-top: 12px;
+}
+.swimlane-note strong { color: var(--text); font-weight: 600; }
+.swimlane {
+  display: grid;
+  grid-template-columns: 110px repeat(8, 1fr);
+  grid-template-rows: 32px repeat(5, auto);
+  min-width: 720px;
+  gap: 4px;
+  font-size: 12px;
+}
+.lane-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text);
+  border-right: 2px solid var(--border);
+}
+.lane-label.pm { color: var(--pm); border-right-color: var(--pm); }
+.lane-label.be { color: var(--be); border-right-color: var(--be); }
+.lane-label.fe { color: var(--fe); border-right-color: var(--fe); }
+.lane-label.qa { color: var(--qa); border-right-color: var(--qa); }
+.lane-label.wiki { color: var(--wiki); border-right-color: var(--wiki); font-size: 11px; }
+.session-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.cell {
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 11.5px;
+  line-height: 1.35;
+  position: relative;
+  min-height: 48px;
+}
+.cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.cell.pm { border-left: 3px solid var(--pm); }
+.cell.be { border-left: 3px solid var(--be); }
+.cell.fe { border-left: 3px solid var(--fe); }
+.cell.qa { border-left: 3px solid var(--qa); }
+.cell.wiki { background: var(--surface); border: 1px dashed var(--border); border-left: 3px solid var(--wiki); color: var(--text-dim); font-size: 11px; font-style: italic; }
+.cell.empty { background: transparent; border: none; cursor: default; min-height: 0; }
+.cell.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cell .cell-title { font-weight: 600; margin-bottom: 2px; color: var(--text); }
+.cell.wiki .cell-title { color: var(--text-dim); font-style: normal; }
+
+.swimlane-detail {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent);
+  min-height: 80px;
+}
+.swimlane-detail.empty { color: var(--text-faint); font-style: italic; }
+.swimlane-detail h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.role-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.role-dot.pm { background: var(--pm); }
+.role-dot.be { background: var(--be); }
+.role-dot.fe { background: var(--fe); }
+.role-dot.qa { background: var(--qa); }
+.role-dot.wiki { background: var(--wiki); }
+.swimlane-detail p { margin: 0 0 6px; font-size: 13.5px; color: var(--text-dim); }
+.swimlane-detail p:last-child { margin-bottom: 0; }
+
+/* ===== Handoff diagram ===== */
+.handoff-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+}
+#handoff-svg {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  display: block;
+}
+.handoff-node rect {
+  transition: all 0.15s ease;
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+.handoff-node text {
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  fill: var(--text);
+}
+.handoff-node text.title { font-weight: 700; font-size: 12px; }
+.handoff-node:hover rect {
+  filter: brightness(1.05);
+}
+.handoff-node.dim rect { opacity: 0.25; }
+.handoff-node.dim text { opacity: 0.25; }
+.handoff-node.active rect { stroke-width: 3; }
+.handoff-edge { transition: all 0.15s ease; }
+.handoff-edge.dim { opacity: 0.1; }
+.handoff-edge.active { stroke: var(--accent); stroke-width: 2.5; }
+.handoff-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+  flex-wrap: wrap;
+}
+.handoff-legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.handoff-legend .dot.pm { background: var(--pm); }
+.handoff-legend .dot.be { background: var(--be); }
+.handoff-legend .dot.fe { background: var(--fe); }
+.handoff-legend .dot.qa { background: var(--qa); }
+.handoff-legend .dot.wiki { background: var(--wiki); }
+.handoff-detail {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent);
+  font-size: 13.5px;
+  color: var(--text-dim);
+  min-height: 60px;
+}
+.handoff-detail.empty { font-style: italic; color: var(--text-faint); }
+.handoff-detail h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; }
+.handoff-detail .trigger-list { margin: 6px 0 0; padding-left: 18px; }
+.handoff-detail .trigger-list li { margin-bottom: 2px; }
+
+/* ===== Role cards ===== */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.role-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  width: 100%;
+}
+.role-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.role-card.pm { border-top: 4px solid var(--pm); }
+.role-card.be { border-top: 4px solid var(--be); }
+.role-card.fe { border-top: 4px solid var(--fe); }
+.role-card.qa { border-top: 4px solid var(--qa); }
+.role-card.joint { border-top: 4px solid; border-image: linear-gradient(90deg, var(--pm), var(--qa)) 1; }
+.role-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.role-card .role-tag { font-size: 12px; color: var(--text-faint); font-weight: 500; }
+.role-card .role-short { font-size: 13px; color: var(--text-dim); margin-top: 8px; line-height: 1.4; }
+
+.role-detail {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+}
+.role-detail.open { display: block; }
+.role-detail h3 { margin: 0 0 4px; font-size: 20px; }
+.role-detail .role-close {
+  float: right;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-family: inherit;
+}
+.role-detail .role-close:hover { background: var(--border); color: var(--text); }
+.role-detail .sub-h {
+  font-weight: 600;
+  margin: 16px 0 6px;
+  font-size: 14px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+.role-detail ul { margin: 0; padding-left: 20px; }
+.role-detail li { margin-bottom: 4px; font-size: 14px; color: var(--text); line-height: 1.5; }
+.role-detail .tool-list a { display: inline-block; margin-right: 10px; }
+.role-detail .link-list li a { font-weight: 500; }
+.role-detail .link-list li .link-desc { color: var(--text-dim); font-size: 12.5px; display: block; margin-top: 2px; font-weight: 400; }
+
+/* ===== Content blocks ===== */
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.card ul { margin: 0; padding-left: 20px; }
+.card li { font-size: 14px; margin-bottom: 4px; }
+
+pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-size: 12.5px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+code { background: var(--surface-2); padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+pre code { background: transparent; padding: 0; }
+
+/* ===== DOR / DOD checklists ===== */
+.checklist {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.checklist h3 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  cursor: pointer;
+}
+.check-item:first-of-type { border-top: none; }
+.check-item input[type="checkbox"] { margin-top: 2px; cursor: pointer; }
+.check-item label { cursor: pointer; flex: 1; color: var(--text); }
+.check-item input:checked + label { color: var(--text-faint); text-decoration: line-through; }
+
+/* ===== Timeline ===== */
+.timeline {
+  display: grid;
+  gap: 8px;
+}
+.timeline-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.timeline-item:hover { background: var(--surface-2); }
+.timeline-item .ti-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.timeline-item .ti-num {
+  background: var(--accent);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.timeline-item .ti-title {
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+}
+.timeline-item .ti-phase {
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.timeline-item.milestone .ti-num { background: var(--qa); }
+.timeline-item.milestone .ti-phase { color: var(--qa); }
+.timeline-item .ti-body { display: none; margin-top: 12px; padding-left: 40px; font-size: 13.5px; color: var(--text-dim); line-height: 1.5; }
+.timeline-item.open .ti-body { display: block; }
+.timeline-item .ti-body ul { padding-left: 20px; margin: 4px 0; }
+.ti-body .lane-row { display: grid; grid-template-columns: 70px 1fr; gap: 10px; margin: 6px 0; }
+.ti-body .lane-row .lane-tag { font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.ti-body .lane-row .lane-tag.pm { color: var(--pm); }
+.ti-body .lane-row .lane-tag.be { color: var(--be); }
+.ti-body .lane-row .lane-tag.fe { color: var(--fe); }
+.ti-body .lane-row .lane-tag.qa { color: var(--qa); }
+.ti-body .lane-row .lane-tag.all { color: var(--accent); }
+
+/* ===== Vocabulary ===== */
+.vocab-search {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text);
+  font-family: inherit;
+  margin-bottom: 16px;
+}
+.vocab-search:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.vocab-category { margin-bottom: 20px; }
+.vocab-category h3 { font-size: 13px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin: 0 0 8px; }
+.vocab-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.vocab-item .term { font-weight: 700; color: var(--text); margin-right: 6px; }
+.vocab-item .defn { color: var(--text-dim); }
+.vocab-item .ex { color: var(--text-faint); font-size: 12.5px; display: block; margin-top: 4px; font-style: italic; }
+.vocab-item.hidden { display: none; }
+
+/* ===== FAQ ===== */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.faq-q {
+  padding: 14px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.faq-q::after { content: "+"; font-size: 20px; color: var(--text-faint); }
+.faq-item.open .faq-q::after { content: "−"; }
+.faq-a { display: none; padding: 0 18px 14px; color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+.faq-item.open .faq-a { display: block; }
+
+/* ===== Alert box ===== */
+.alert {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin: 16px 0;
+  color: var(--text);
+}
+.alert strong { color: var(--accent); }
+
+footer {
+  padding: 48px 0;
+  margin-top: 48px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .hero h1 { font-size: 28px; }
+  nav.top-nav { display: none; }
+  .swimlane { font-size: 10.5px; grid-template-columns: 80px repeat(8, 110px); }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Study Group Finder <span class="brand-tag">S7 ICT · Project Hub</span></div>
+    <nav class="top-nav">
+      <a href="#workflow">Workflow</a>
+      <a href="#roles">Roles</a>
+      <a href="#contract">Contract</a>
+      <a href="#dor-dod">DOR / DOD</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#github">GitHub</a>
+      <a href="#vocab">Vocabulary</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Theme</button>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="meta">
+    <span class="chip chip-accent">B-Project · 10 points</span>
+    <span class="chip">13 sessions</span>
+    <span class="chip">Teams of 5–6</span>
+    <span class="chip">FastAPI + vanilla JS + SQLite</span>
+  </div>
+  <h1 style="margin-top:20px">Study Group Finder</h1>
+  <p class="subtitle">
+    Build a working web app that lets students find, create and join study groups.
+    This hub shows you how the project runs — your role, the workflow, and the tools you'll use.
+  </p>
+</section>
+
+<!-- WORKFLOW / SWIMLANE -->
+<section id="workflow">
+  <h2>How one endpoint moves through the team</h2>
+  <p class="section-lead">
+    Click any step in the diagram below to see what's happening. This is the life of <strong>one</strong> feature — <code>POST /groups</code>, the endpoint and page that lets users create a new study group.
+    Each lane is a role; each column is a session.
+  </p>
+
+  <div class="swimlane-wrap">
+    <div class="swimlane" id="swimlane">
+      <!-- Headers -->
+      <div></div>
+      <div class="session-header">S2</div>
+      <div class="session-header">S3</div>
+      <div class="session-header">S4</div>
+      <div class="session-header">S5</div>
+      <div class="session-header">S6</div>
+      <div class="session-header">S7</div>
+      <div class="session-header">S9</div>
+      <div class="session-header">S10</div>
+
+      <!-- PM lane -->
+      <div class="lane-label pm">PM</div>
+      <div class="cell pm" data-detail="pm-s2"><div class="cell-title">Write ticket</div>"Add POST /groups"</div>
+      <div class="cell empty"></div>
+      <div class="cell pm" data-detail="pm-s4"><div class="cell-title">Assign to BE2</div>Move to "In Progress"</div>
+      <div class="cell pm" data-detail="pm-s5"><div class="cell-title">Check DOD</div>Move to "Review"</div>
+      <div class="cell empty"></div>
+      <div class="cell pm" data-detail="pm-s7"><div class="cell-title">Move to "Done"</div>Update wiki</div>
+      <div class="cell empty"></div>
+      <div class="cell empty"></div>
+
+      <!-- BE lane -->
+      <div class="lane-label be">BE</div>
+      <div class="cell be" data-detail="be-s2"><div class="cell-title">Draft contract</div>Agree spec with FE</div>
+      <div class="cell be" data-detail="be-s3"><div class="cell-title">Sign off</div>Spec locked</div>
+      <div class="cell be" data-detail="be-s4"><div class="cell-title">Build endpoint</div>FastAPI + SQL</div>
+      <div class="cell be" data-detail="be-s5"><div class="cell-title">Open PR</div>Request review</div>
+      <div class="cell be" data-detail="be-s6"><div class="cell-title">Merge</div>After review comments</div>
+      <div class="cell empty"></div>
+      <div class="cell be" data-detail="be-s9"><div class="cell-title">Fix bug</div>Empty group_name accepted</div>
+      <div class="cell be" data-detail="be-s10"><div class="cell-title">Merge fix</div></div>
+
+      <!-- FE lane -->
+      <div class="lane-label fe">FE</div>
+      <div class="cell fe" data-detail="fe-s2"><div class="cell-title">Draft contract</div>Agree spec with BE</div>
+      <div class="cell fe" data-detail="fe-s3"><div class="cell-title">Wireframe</div>Create Group page</div>
+      <div class="cell fe" data-detail="fe-s4"><div class="cell-title">Build page</div>Form + fetch() call</div>
+      <div class="cell fe" data-detail="fe-s5"><div class="cell-title">Connect</div>Hit real endpoint</div>
+      <div class="cell empty"></div>
+      <div class="cell fe" data-detail="fe-s7"><div class="cell-title">Peer review</div>FE1 approves, merge</div>
+      <div class="cell empty"></div>
+      <div class="cell fe" data-detail="fe-s10"><div class="cell-title">Fix bug</div>Show error on 400</div>
+
+      <!-- QA lane -->
+      <div class="lane-label qa">QA</div>
+      <div class="cell empty"></div>
+      <div class="cell qa" data-detail="qa-s3"><div class="cell-title">Write tests</div>From contract</div>
+      <div class="cell empty"></div>
+      <div class="cell qa" data-detail="qa-s5"><div class="cell-title">Run tests</div>Log bug #27</div>
+      <div class="cell qa" data-detail="qa-s6"><div class="cell-title">Verify fix</div>Update regression</div>
+      <div class="cell empty"></div>
+      <div class="cell qa" data-detail="qa-s9"><div class="cell-title">Regression</div>All tests still pass</div>
+      <div class="cell empty"></div>
+
+      <!-- Wiki / code artefacts -->
+      <div class="lane-label wiki">Artefacts</div>
+      <div class="cell wiki" data-detail="wiki-s2"><div class="cell-title">Contract v1</div></div>
+      <div class="cell wiki" data-detail="wiki-s3"><div class="cell-title">Contract signed</div>DOR/DOD</div>
+      <div class="cell wiki" data-detail="wiki-s4"><div class="cell-title">Branch created</div>feat/create-group</div>
+      <div class="cell wiki" data-detail="wiki-s5"><div class="cell-title">PR #12</div>Issue #27</div>
+      <div class="cell wiki" data-detail="wiki-s6"><div class="cell-title">PR #18 merged</div>Issue #27 closed</div>
+      <div class="cell empty"></div>
+      <div class="cell wiki" data-detail="wiki-s9"><div class="cell-title">Issue #44</div>Empty name bug</div>
+      <div class="cell wiki" data-detail="wiki-s10"><div class="cell-title">Issue #44 closed</div></div>
+    </div>
+
+    <div class="swimlane-detail empty" id="swimlane-detail">
+      Hover or tap any cell above to see what happens at that moment.
+    </div>
+
+    <p class="swimlane-note">
+      <strong>Why this matters:</strong> BE and FE work <em>in parallel</em> from session 4 onwards.
+      The contract (session 3) is what lets them: both sides build to the same spec without waiting for each other.
+      QA started writing tests before any code existed — also from the contract.
+    </p>
+  </div>
+
+  <h3 style="margin-top:40px; font-size:18px; font-weight:700">Who hands off to whom</h3>
+  <p class="section-lead">
+    The swimlane above shows <em>when</em>. This diagram shows <em>who triggers what</em> — the handoffs between roles.
+    Hover any node to highlight its chain. Each arrow is a dependency: the downstream role can't start until the upstream one is done.
+  </p>
+
+  <div class="handoff-wrap">
+    <svg id="handoff-svg" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Who hands off to whom">
+      <defs>
+        <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="var(--text-dim)"/>
+        </marker>
+        <marker id="arrowhead-active" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="var(--accent)"/>
+        </marker>
+      </defs>
+
+      <!-- Edges first so nodes draw on top -->
+      <g id="handoff-edges" stroke="var(--border)" stroke-width="1.5" fill="none"></g>
+
+      <!-- Nodes: filled in by script -->
+      <g id="handoff-nodes"></g>
+    </svg>
+
+    <div class="handoff-legend">
+      <span><span class="dot pm"></span>PM</span>
+      <span><span class="dot be"></span>BE</span>
+      <span><span class="dot fe"></span>FE</span>
+      <span><span class="dot qa"></span>QA</span>
+      <span><span class="dot wiki"></span>Artefact</span>
+    </div>
+
+    <div class="handoff-detail" id="handoff-detail">
+      Hover a node to see what happens and what it triggers.
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles">
+  <h2>Your role on the team</h2>
+  <p class="section-lead">
+    Teams of 6 have 4 roles. Teams of 5 combine PM and QA into one person.
+    Click your role to see your responsibilities, artefacts, tools, and tutorials.
+  </p>
+
+  <div class="role-grid">
+    <button class="role-card pm" data-role="pm">
+      <div class="role-tag">1 per team</div>
+      <h3>Project Manager</h3>
+      <p class="role-short">Runs the team, writes tickets, keeps the Kanban board alive, writes system docs, presents the final product.</p>
+    </button>
+    <button class="role-card be" data-role="be">
+      <div class="role-tag">2 per team · peer review pair</div>
+      <h3>Back-end Developer</h3>
+      <p class="role-short">Builds the API: Python + FastAPI + SQL. Writes endpoints. Reviews your partner's code.</p>
+    </button>
+    <button class="role-card fe" data-role="fe">
+      <div class="role-tag">2 per team · peer review pair</div>
+      <h3>Front-end Developer</h3>
+      <p class="role-short">Builds the pages users see: HTML/CSS/JS. Calls the API with fetch(). Reviews your partner's code.</p>
+    </button>
+    <button class="role-card qa" data-role="qa">
+      <div class="role-tag">1 per team</div>
+      <h3>QA / Tester</h3>
+      <p class="role-short">Writes test scenarios from the contract. Logs bugs. Runs regression. Tests another team's product.</p>
+    </button>
+    <button class="role-card joint" data-role="joint">
+      <div class="role-tag">5-person teams only</div>
+      <h3>Joint PM / QA</h3>
+      <p class="role-short">Both roles combined into one person. Lighter artefact requirements, graded on both rubrics (averaged).</p>
+    </button>
+  </div>
+
+  <div class="role-detail" id="role-detail"></div>
+</section>
+
+<!-- CONTRACT -->
+<section id="contract">
+  <h2>The Contract</h2>
+  <p class="section-lead">
+    The Contract is a written agreement between BE and FE about what every endpoint looks like.
+    Once signed off, both sides build in parallel — because the Contract tells them exactly what to expect.
+    FastAPI auto-generates a live version of your Contract at <code>/docs</code> (Swagger UI). Keep both in sync.
+  </p>
+
+  <div class="card">
+    <h3>Example: <code>POST /groups</code></h3>
+    <p><strong>Purpose:</strong> Create a new study group with the current user as creator and first member.</p>
+    <p><strong>Request body:</strong></p>
+<pre>{
+  "group_name": "Physics BAC Prep",
+  "subject_id": 4,
+  "max_members": 6,
+  "meeting_place": "1.24"
+}</pre>
+    <p><strong>Response on success (201 Created):</strong></p>
+<pre>{
+  "group_id": 15,
+  "group_name": "Physics BAC Prep",
+  "subject_id": 4,
+  "max_members": 6,
+  "meeting_place": "1.24",
+  "created_by": 1
+}</pre>
+    <p><strong>Error cases:</strong></p>
+    <ul>
+      <li>400 if <code>group_name</code> is missing or empty</li>
+      <li>400 if <code>subject_id</code> does not exist</li>
+      <li>400 if <code>max_members</code> is &lt; 2</li>
+    </ul>
+    <p style="margin-top:12px"><strong>FE pages that use this endpoint:</strong> Create Group page (new group form) — written by FE1.</p>
+  </div>
+
+  <div class="alert">
+    <strong>Contract-change rule:</strong> if you need to change the Contract mid-project, discuss it in the next stand-up with both BE and FE present, update the Contract document (including the revision log), and notify the team. No silent changes.
+  </div>
+</section>
+
+<!-- DOR / DOD -->
+<section id="dor-dod">
+  <h2>Definition of Ready / Done</h2>
+  <p class="section-lead">
+    DOR is the checklist a ticket must pass <strong>before</strong> you start working on it.
+    DOD is the checklist a ticket must pass <strong>before</strong> it moves to "Done".
+    Both are owned by the PM (QA helps with the DOD). Tick along as you review.
+  </p>
+
+  <div class="card-row">
+    <div class="checklist">
+      <h3>Definition of Ready (DOR)</h3>
+      <p style="color:var(--text-dim); font-size:13px; margin:0 0 12px">A ticket is READY to be picked up when all of these are true:</p>
+      <div class="check-item"><input type="checkbox" id="dor1"><label for="dor1">Title clearly says what will be built</label></div>
+      <div class="check-item"><input type="checkbox" id="dor2"><label for="dor2">Acceptance criteria are listed</label></div>
+      <div class="check-item"><input type="checkbox" id="dor3"><label for="dor3">If an endpoint: Contract includes it</label></div>
+      <div class="check-item"><input type="checkbox" id="dor4"><label for="dor4">If a page: wireframe exists and is agreed</label></div>
+      <div class="check-item"><input type="checkbox" id="dor5"><label for="dor5">Dependencies listed (if any)</label></div>
+      <div class="check-item"><input type="checkbox" id="dor6"><label for="dor6">Small enough to finish in one session</label></div>
+    </div>
+
+    <div class="checklist">
+      <h3>Definition of Done (DOD) — code tickets</h3>
+      <p style="color:var(--text-dim); font-size:13px; margin:0 0 12px">A code ticket is DONE when all of these are true:</p>
+      <div class="check-item"><input type="checkbox" id="dod1"><label for="dod1">Code committed on a feature branch (not main)</label></div>
+      <div class="check-item"><input type="checkbox" id="dod2"><label for="dod2">PR exists, linked to the ticket</label></div>
+      <div class="check-item"><input type="checkbox" id="dod3"><label for="dod3">At least one peer review approved the PR</label></div>
+      <div class="check-item"><input type="checkbox" id="dod4"><label for="dod4">PR merged to main</label></div>
+      <div class="check-item"><input type="checkbox" id="dod5"><label for="dod5">Feature works when team pulls latest main</label></div>
+      <div class="check-item"><input type="checkbox" id="dod6"><label for="dod6">Contract updated if the API changed</label></div>
+      <div class="check-item"><input type="checkbox" id="dod7"><label for="dod7">QA tested and marked passing</label></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <h2>13-session timeline</h2>
+  <p class="section-lead">
+    Click any session to expand. If your class runs 45-minute lessons twice a week, each session below splits across two consecutive lessons.
+  </p>
+
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- GITHUB -->
+<section id="github">
+  <h2>GitHub essentials</h2>
+  <p class="section-lead">
+    You'll use GitHub for code, Kanban (Projects), and bug tracking (Issues). You don't need to be a Git expert — you need these 6 commands and the browser interface. Everyone on the team does the pre-read tutorial before session 3.
+  </p>
+
+  <div class="card-row">
+    <div class="card">
+      <h3>6 commands you actually need</h3>
+<pre>git clone &lt;url&gt;              # get the repo
+git pull                      # get latest changes
+git checkout -b feat/my-work  # new branch
+git add . &amp;&amp; git commit -m "msg"
+git push -u origin feat/my-work
+# then open a Pull Request on github.com</pre>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:8px">
+        Never push directly to <code>main</code>. All changes go through a Pull Request.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Essential tutorials</h3>
+      <ul class="link-list">
+        <li><a href="https://docs.github.com/en/get-started/quickstart/hello-world" target="_blank" rel="noopener">GitHub Hello World</a>
+          <span class="link-desc" style="color:var(--text-dim); font-size:12.5px; display:block; margin-top:2px;">15-min walkthrough: repos, branches, PRs</span></li>
+        <li><a href="https://www.youtube.com/watch?v=tRZGeaHPoaw" target="_blank" rel="noopener">Git &amp; GitHub in 20 minutes (video)</a>
+          <span class="link-desc" style="color:var(--text-dim); font-size:12.5px; display:block; margin-top:2px;">Fireship: fastest useful overview</span></li>
+        <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request" target="_blank" rel="noopener">Creating a Pull Request</a>
+          <span class="link-desc" style="color:var(--text-dim); font-size:12.5px; display:block; margin-top:2px;">Official docs, step-by-step</span></li>
+        <li><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects" target="_blank" rel="noopener">GitHub Projects quickstart</a>
+          <span class="link-desc" style="color:var(--text-dim); font-size:12.5px; display:block; margin-top:2px;">For the Kanban board (PM)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert" style="margin-top:16px">
+    <strong>Stuck on a merge conflict?</strong> Don't force anything. Message the team, open the conflict in VS Code (it highlights both versions), choose which lines to keep, save, commit. If you break your repo beyond recognition — re-clone it fresh and manually re-apply your changes.
+  </div>
+</section>
+
+<!-- VOCABULARY -->
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <p class="section-lead">
+    Search for any term you've seen in a teammate's message. Full list — ~22 terms. You don't need to memorise them, just recognise them.
+  </p>
+
+  <input type="text" class="vocab-search" id="vocabSearch" placeholder="Search terms… (e.g. 'contract', 'PR', 'JSON')">
+  <div id="vocabList"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>FAQ · When things go wrong</h2>
+  <p class="section-lead">This grows as students hit real issues. Tell the teacher anything we should add.</p>
+
+  <div id="faqList"></div>
+</section>
+
+</main>
+
+<footer>
+  <div>Study Group Finder · S7 ICT B-Project · ESH</div>
+  <div style="margin-top:4px">Project hub · updates on this page continue through the unit.</div>
+</footer>
+
+<script>
+// ===== Theme toggle =====
+const themeToggle = document.getElementById('themeToggle');
+const htmlEl = document.documentElement;
+try {
+  const saved = localStorage.getItem('sgfTheme');
+  if (saved) htmlEl.setAttribute('data-theme', saved);
+} catch(e) {}
+themeToggle.addEventListener('click', () => {
+  const current = htmlEl.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = current === 'dark' ? 'light' : 'dark';
+  htmlEl.setAttribute('data-theme', next);
+  try { localStorage.setItem('sgfTheme', next); } catch(e) {}
+});
+
+// ===== Swimlane details =====
+const swimDetails = {
+  'pm-s2': { role:'pm', title:'PM — Session 2', body:[
+    "Writes the ticket: title clearly says 'Add POST /groups endpoint'.",
+    "Checks the ticket meets the Definition of Ready (DOR) — acceptance criteria, contract reference, estimated size.",
+    "Puts it on the Kanban board in the 'Ready' column."
+  ]},
+  'pm-s4': { role:'pm', title:'PM — Session 4', body:[
+    "Assigns the ticket to BE2 during the stand-up.",
+    "Moves it to the 'In Progress' column.",
+    "Checks no one is blocked waiting on this ticket."
+  ]},
+  'pm-s5': { role:'pm', title:'PM — Session 5', body:[
+    "BE2 says the endpoint is built — the PM checks it against the Definition of Done (DOD).",
+    "Confirms the PR exists and has a reviewer assigned.",
+    "Moves the ticket to the 'Review' column."
+  ]},
+  'pm-s7': { role:'pm', title:'PM — Session 7', body:[
+    "QA has approved — PM moves the ticket to 'Done'.",
+    "Updates the wiki: adds POST /groups to the user guide + API reference pages.",
+    "Mentions the completion in this week's status report to the teacher."
+  ]},
+  'be-s2': { role:'be', title:'BE — Session 2', body:[
+    "Sits down with FE to draft the Contract entry for POST /groups.",
+    "Agrees the URL, request body shape, response format, and error cases.",
+    "Initial draft goes into the Contract document."
+  ]},
+  'be-s3': { role:'be', title:'BE — Session 3', body:[
+    "Contract is signed off with FE and PM.",
+    "The spec is now locked — BE can build with confidence that FE will consume it correctly."
+  ]},
+  'be-s4': { role:'be', title:'BE — Session 4', body:[
+    "Creates a new branch: feat/create-group",
+    "Writes the FastAPI endpoint: @app.post('/groups')",
+    "Writes the SQL INSERT (parameterised — no injection).",
+    "Writes basic validation: group_name required, subject_id must exist.",
+    "Tests locally in Swagger UI (/docs)."
+  ]},
+  'be-s5': { role:'be', title:'BE — Session 5', body:[
+    "Opens a Pull Request on GitHub, linked to the ticket.",
+    "Assigns BE1 as reviewer.",
+    "Posts in the team Teams chat: 'PR #12 ready for review.'"
+  ]},
+  'be-s6': { role:'be', title:'BE — Session 6', body:[
+    "Reads BE1's PR comments — one small suggestion about variable naming.",
+    "Pushes a follow-up commit with the fix.",
+    "BE1 approves. BE2 merges the PR to main.",
+    "Swagger docs auto-update."
+  ]},
+  'be-s9': { role:'be', title:'BE — Session 9', body:[
+    "QA has filed Issue #44: 'POST /groups accepts empty group_name — should return 400'.",
+    "Reads the bug, reproduces it in Swagger, confirms it's real.",
+    "Opens a new branch, adds proper validation, opens a new PR."
+  ]},
+  'be-s10': { role:'be', title:'BE — Session 10', body:[
+    "BE1 reviews quickly, approves.",
+    "Merge the fix to main. Comment on Issue #44 with the commit SHA.",
+    "QA re-tests the next day."
+  ]},
+  'fe-s2': { role:'fe', title:'FE — Session 2', body:[
+    "Co-drafts the Contract entry with BE.",
+    "Thinks about what data the Create Group page needs to send.",
+    "Flags any edge cases from the user's perspective ('what if max_members is 1?')."
+  ]},
+  'fe-s3': { role:'fe', title:'FE — Session 3', body:[
+    "Signs off the Contract with BE and PM.",
+    "Sketches a wireframe for the Create Group page — fields, button, error messages.",
+    "Scans and uploads the wireframe to the repo."
+  ]},
+  'fe-s4': { role:'fe', title:'FE — Session 4', body:[
+    "Builds the HTML form (group_name, subject dropdown, max_members, meeting_place).",
+    "Writes the fetch() call to POST /groups — using the contract spec (BE's code doesn't need to exist yet).",
+    "Tests with a mock JSON response to make sure the page renders correctly."
+  ]},
+  'fe-s5': { role:'fe', title:'FE — Session 5', body:[
+    "BE's real endpoint is now live.",
+    "Updates fetch() to hit the real URL.",
+    "Tests end-to-end: creates a group, sees it in the group list page."
+  ]},
+  'fe-s7': { role:'fe', title:'FE — Session 7', body:[
+    "FE1 peer-reviews the Create Group page PR.",
+    "One comment about accessibility (label for the input).",
+    "Fix pushed. Approved. Merged."
+  ]},
+  'fe-s10': { role:'fe', title:'FE — Session 10', body:[
+    "QA found that the page breaks silently when BE returns a 400.",
+    "Adds error handling: if response.status === 400, show the error message from the response body in red above the form.",
+    "PR + review + merge."
+  ]},
+  'qa-s3': { role:'qa', title:'QA — Session 3', body:[
+    "Reads the finalised Contract for POST /groups.",
+    "Writes test scenarios BEFORE any code exists:",
+    "• Happy path: valid data → 201",
+    "• Missing group_name → 400",
+    "• Invalid subject_id → 400",
+    "• max_members < 2 → 400",
+    "• Duplicate name (not a required check, but worth testing)"
+  ]},
+  'qa-s5': { role:'qa', title:'QA — Session 5', body:[
+    "BE's endpoint is live — runs all test scenarios against it.",
+    "Finds the 'empty group_name' bug (empty string ≠ missing field).",
+    "Opens GitHub Issue #27 with: what happened, what should happen, exact steps to reproduce.",
+    "Sets severity: major."
+  ]},
+  'qa-s6': { role:'qa', title:'QA — Session 6', body:[
+    "BE has merged a fix.",
+    "Re-runs the 'empty name' test — now returns 400 correctly.",
+    "Closes Issue #27 with a confirmation comment.",
+    "Ticks POST /groups on the regression checklist."
+  ]},
+  'qa-s9': { role:'qa', title:'QA — Session 9', body:[
+    "Weekly regression: re-runs all POST /groups tests, including old fixed ones.",
+    "Ticks them off on the regression spreadsheet.",
+    "No new bugs this round."
+  ]},
+  'wiki-s2': { role:'wiki', title:'Artefacts — Session 2', body:["Contract v1 document created in the repo wiki.", "First draft of DOR starts forming."]},
+  'wiki-s3': { role:'wiki', title:'Artefacts — Session 3', body:["Contract signed and committed.", "DOR + DOD documents posted and visible.", "QA test plan starts as a .md file in the repo."]},
+  'wiki-s4': { role:'wiki', title:'Artefacts — Session 4', body:["Branch feat/create-group created on GitHub.", "First commits land."]},
+  'wiki-s5': { role:'wiki', title:'Artefacts — Session 5', body:["PR #12 opened by BE2.", "Issue #27 opened by QA.", "Swagger docs live on the running FastAPI."]},
+  'wiki-s6': { role:'wiki', title:'Artefacts — Session 6', body:["PR #18 (BE's fix) merged.", "Issue #27 closed.", "Kanban card for POST /groups moves to 'Done'."]},
+  'wiki-s9': { role:'wiki', title:'Artefacts — Session 9', body:["Issue #44 opened by QA.", "Regression checklist updated — all other POST /groups tests still green."]},
+  'wiki-s10': { role:'wiki', title:'Artefacts — Session 10', body:["Issue #44 closed.", "Bug fix PR merged.", "User guide updated to mention the new error messaging."]}
+};
+
+const swimDetail = document.getElementById('swimlane-detail');
+let activeCell = null;
+document.querySelectorAll('.cell[data-detail]').forEach(cell => {
+  cell.addEventListener('click', () => {
+    const key = cell.getAttribute('data-detail');
+    const data = swimDetails[key];
+    if (!data) return;
+    if (activeCell) activeCell.classList.remove('active');
+    cell.classList.add('active');
+    activeCell = cell;
+    swimDetail.classList.remove('empty');
+    swimDetail.innerHTML = `<h4><span class="role-dot ${data.role}"></span>${data.title}</h4>` +
+      data.body.map(b => `<p>${b}</p>`).join('');
+  });
+  cell.addEventListener('mouseenter', () => cell.click());
+});
+
+// ===== Handoff diagram =====
+// Nodes: {id, role, x, y, title, subtitle, detail, triggers:[nextIds]}
+const handoffNodes = [
+  { id:'need',    role:'pm',   x:30,  y:40,  title:'Feature needed', subtitle:'e.g. "users can create groups"',
+    detail:"PM identifies a feature the product needs. Could come from the brief, a teacher suggestion, or team discussion." },
+  { id:'ticket',  role:'pm',   x:30,  y:150, title:'PM writes ticket', subtitle:'Checks DOR',
+    detail:"PM writes the ticket with a clear title, acceptance criteria, and dependencies. Verifies it meets the Definition of Ready before marking it 'Ready'." },
+  { id:'contract',role:'wiki', x:260, y:40,  title:'Contract entry', subtitle:'BE + FE agree URL, inputs, outputs',
+    detail:"BE and FE sit down together and agree exactly what the endpoint looks like. The spec goes into the Contract document and gets signed off." },
+  { id:'tests',   role:'qa',   x:260, y:260, title:'QA writes tests', subtitle:'From the contract, before code',
+    detail:"QA reads the contract and writes test scenarios — happy path, edge cases, error cases. This happens BEFORE any code exists." },
+  { id:'be-code', role:'be',   x:490, y:40,  title:'BE builds endpoint', subtitle:'FastAPI + parameterised SQL',
+    detail:"BE developer creates a feature branch, writes the endpoint code matching the contract, tests it locally in Swagger UI." },
+  { id:'fe-code', role:'fe',   x:490, y:150, title:'FE builds page', subtitle:'HTML + fetch() per contract',
+    detail:"FE developer builds the page in parallel with BE. Uses the contract spec — doesn't need the real endpoint to exist yet." },
+  { id:'review',  role:'wiki', x:490, y:260, title:'Peer review', subtitle:'Other dev reviews the PR',
+    detail:"Every pull request needs a peer review from the other BE (for API code) or other FE (for page code). Catches real issues before merge." },
+  { id:'merge',   role:'wiki', x:710, y:40,  title:'Merge to main', subtitle:'PR approved → merged',
+    detail:"Once approved, the branch is merged into main. GitHub auto-closes the ticket if it was linked." },
+  { id:'qa-run',  role:'qa',   x:710, y:150, title:'QA runs tests', subtitle:'Against the real endpoint',
+    detail:"QA runs the test scenarios from the test plan against the live endpoint. Logs any bugs as GitHub Issues with reproduction steps." },
+  { id:'done',    role:'pm',   x:710, y:260, title:'PM marks Done', subtitle:'Checks DOD → "Done" column',
+    detail:"PM verifies the ticket meets the Definition of Done (merged, QA-passed, docs updated), then moves the Kanban card to Done." },
+  { id:'bug',     role:'qa',   x:710, y:370, title:'(If bug found)', subtitle:'New Issue → back to BE',
+    detail:"If QA finds a bug, they open a new GitHub Issue. The cycle restarts: BE fixes, opens a new PR, review, merge, QA re-tests, regression." }
+];
+
+const handoffEdges = [
+  ['need','ticket'],
+  ['ticket','contract'],
+  ['ticket','tests'],
+  ['contract','be-code'],
+  ['contract','fe-code'],
+  ['contract','tests'],
+  ['be-code','review'],
+  ['fe-code','review'],
+  ['review','merge'],
+  ['merge','qa-run'],
+  ['tests','qa-run'],
+  ['qa-run','done'],
+  ['qa-run','bug'],
+  ['bug','be-code']
+];
+
+const roleFillLight = { pm:'#ede9fe', be:'#dbeafe', fe:'#d1fae5', qa:'#ffedd5', wiki:'#f1f5f9' };
+const roleStroke = { pm:'#7c3aed', be:'#2563eb', fe:'#059669', qa:'#ea580c', wiki:'#475569' };
+
+const svgNS = 'http://www.w3.org/2000/svg';
+const edgesG = document.getElementById('handoff-edges');
+const nodesG = document.getElementById('handoff-nodes');
+const nodeMap = {};
+const nodeW = 160, nodeH = 70;
+
+// Draw nodes first so we can anchor edges to them
+handoffNodes.forEach(n => {
+  const g = document.createElementNS(svgNS, 'g');
+  g.setAttribute('class', 'handoff-node');
+  g.setAttribute('data-id', n.id);
+  g.setAttribute('transform', `translate(${n.x},${n.y})`);
+  const rect = document.createElementNS(svgNS, 'rect');
+  rect.setAttribute('width', nodeW);
+  rect.setAttribute('height', nodeH);
+  rect.setAttribute('rx', 8);
+  rect.setAttribute('fill', roleFillLight[n.role]);
+  rect.setAttribute('stroke', roleStroke[n.role]);
+  g.appendChild(rect);
+  const title = document.createElementNS(svgNS, 'text');
+  title.setAttribute('class','title');
+  title.setAttribute('x', 10);
+  title.setAttribute('y', 22);
+  title.textContent = n.title;
+  g.appendChild(title);
+  const sub = document.createElementNS(svgNS, 'text');
+  sub.setAttribute('x', 10);
+  sub.setAttribute('y', 42);
+  sub.setAttribute('fill', 'var(--text-dim)');
+  sub.textContent = n.subtitle;
+  g.appendChild(sub);
+  const roleTag = document.createElementNS(svgNS, 'text');
+  roleTag.setAttribute('x', 10);
+  roleTag.setAttribute('y', 60);
+  roleTag.setAttribute('fill', roleStroke[n.role]);
+  roleTag.setAttribute('font-size', '10');
+  roleTag.setAttribute('font-weight', '600');
+  roleTag.textContent = n.role === 'wiki' ? 'Artefact' : n.role.toUpperCase();
+  g.appendChild(roleTag);
+  nodesG.appendChild(g);
+  nodeMap[n.id] = { node: n, g };
+});
+
+// Draw edges
+handoffEdges.forEach(([from, to]) => {
+  const a = nodeMap[from].node, b = nodeMap[to].node;
+  const x1 = a.x + nodeW, y1 = a.y + nodeH/2;
+  const x2 = b.x, y2 = b.y + nodeH/2;
+  // Simple bezier curve
+  const cx = (x1 + x2) / 2;
+  const path = document.createElementNS(svgNS, 'path');
+  path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2-4} ${y2}`);
+  path.setAttribute('class', 'handoff-edge');
+  path.setAttribute('data-from', from);
+  path.setAttribute('data-to', to);
+  path.setAttribute('marker-end', 'url(#arrowhead)');
+  edgesG.appendChild(path);
+});
+
+const handoffDetail = document.getElementById('handoff-detail');
+function highlightChain(nodeId) {
+  // Find all downstream nodes reachable from nodeId
+  const reachable = new Set([nodeId]);
+  const activeEdges = new Set();
+  const queue = [nodeId];
+  while (queue.length) {
+    const cur = queue.shift();
+    handoffEdges.forEach(([from, to]) => {
+      if (from === cur && !reachable.has(to)) {
+        reachable.add(to);
+        activeEdges.add(from + '>' + to);
+        queue.push(to);
+      }
+    });
+  }
+  document.querySelectorAll('.handoff-node').forEach(g => {
+    const id = g.getAttribute('data-id');
+    g.classList.toggle('dim', !reachable.has(id));
+    g.classList.toggle('active', id === nodeId);
+  });
+  document.querySelectorAll('.handoff-edge').forEach(p => {
+    const key = p.getAttribute('data-from') + '>' + p.getAttribute('data-to');
+    p.classList.toggle('active', activeEdges.has(key));
+    p.classList.toggle('dim', !activeEdges.has(key));
+    p.setAttribute('marker-end', activeEdges.has(key) ? 'url(#arrowhead-active)' : 'url(#arrowhead)');
+  });
+  // Detail panel
+  const n = nodeMap[nodeId].node;
+  const triggers = handoffEdges.filter(([f]) => f === nodeId).map(([, t]) => nodeMap[t].node.title);
+  handoffDetail.classList.remove('empty');
+  handoffDetail.innerHTML = `
+    <h4><span class="role-dot ${n.role}"></span>${n.title}</h4>
+    <p style="margin:4px 0 0; color:var(--text-dim)">${n.detail}</p>
+    ${triggers.length ? `<ul class="trigger-list"><strong style="color:var(--text)">Triggers:</strong>${triggers.map(t => `<li>${t}</li>`).join('')}</ul>` : '<p style="margin:6px 0 0; color:var(--text-faint); font-size:12.5px">(End of the chain — ticket is Done.)</p>'}
+  `;
+}
+function clearChain() {
+  document.querySelectorAll('.handoff-node').forEach(g => g.classList.remove('dim','active'));
+  document.querySelectorAll('.handoff-edge').forEach(p => {
+    p.classList.remove('active','dim');
+    p.setAttribute('marker-end', 'url(#arrowhead)');
+  });
+}
+document.querySelectorAll('.handoff-node').forEach(g => {
+  g.addEventListener('mouseenter', () => highlightChain(g.getAttribute('data-id')));
+  g.addEventListener('click', () => highlightChain(g.getAttribute('data-id')));
+});
+document.getElementById('handoff-svg').addEventListener('mouseleave', () => {
+  clearChain();
+  handoffDetail.classList.add('empty');
+  handoffDetail.innerHTML = 'Hover a node to see what happens and what it triggers.';
+});
+
+// ===== Role details =====
+const roleData = {
+  pm: {
+    title: "Project Manager (PM)",
+    short: "You run the team. Your job is to make sure everyone knows what they're doing, when, and that nothing falls through the cracks.",
+    resp: [
+      "Break the project into tickets and keep the Kanban board alive",
+      "Run a 5-minute stand-up at the start of every session",
+      "Write and maintain the DOR + DOD documents",
+      "Write system overview, user guide, and architecture diagram",
+      "Send a 3-sentence status to the teacher after each session",
+      "Assemble the AI-use report at the end",
+      "Deliver the final presentation"
+    ],
+    artefacts: [
+      "GitHub Projects (Kanban) board — tickets, columns, history",
+      "DOR and DOD documents in the repo wiki",
+      "System overview, user guide, architecture diagram (3 docs)",
+      "Weekly status summaries to the teacher",
+      "Decision log + risk register (one line each)",
+      "Final AI-use report"
+    ],
+    tools: [
+      { name: "GitHub Projects", url: "https://github.com/features/issues" },
+      { name: "draw.io (diagrams)", url: "https://app.diagrams.net/" },
+      { name: "Markdown for wiki pages", url: "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" }
+    ],
+    tutorials: [
+      { name: "GitHub Projects Quickstart", url: "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects", desc: "Setting up the board, adding tickets, moving columns" },
+      { name: "Writing good acceptance criteria", url: "https://www.atlassian.com/agile/project-management/user-stories", desc: "Atlassian guide to the 'As a user, I want... so that...' format" },
+      { name: "What is Agile?", url: "https://www.atlassian.com/agile", desc: "Short intro to the workflow you're running" }
+    ]
+  },
+  be: {
+    title: "Back-end Developer (BE)",
+    short: "You build the API in Python with FastAPI. You and your BE partner are a peer-review pair — you review each other's code before anything merges.",
+    resp: [
+      "Build API endpoints matching the Contract exactly",
+      "Write parameterised SQL queries (never string-glue user input)",
+      "Peer review the other BE's pull requests",
+      "Write the API README section",
+      "Fix bugs QA files on your endpoints",
+      "Be able to explain every line of code you committed"
+    ],
+    artefacts: [
+      "Your share of the endpoints (usually ~half)",
+      "Pull requests you created (your code)",
+      "Pull request reviews you wrote (on the other BE's code)",
+      "Seed data script (shared with other BE)",
+      "README section: how to run the API locally"
+    ],
+    tools: [
+      { name: "VS Code", url: "https://code.visualstudio.com/" },
+      { name: "FastAPI", url: "https://fastapi.tiangolo.com/" },
+      { name: "SQLite", url: "https://sqlite.org/index.html" },
+      { name: "DB Browser for SQLite", url: "https://sqlitebrowser.org/" },
+      { name: "Postman (API testing)", url: "https://www.postman.com/" }
+    ],
+    tutorials: [
+      { name: "FastAPI official tutorial", url: "https://fastapi.tiangolo.com/tutorial/", desc: "The one tutorial you must read. Start with 'First Steps' through 'Request Body'." },
+      { name: "FastAPI + SQLite (official)", url: "https://fastapi.tiangolo.com/tutorial/sql-databases/", desc: "Connecting your API to a SQLite file" },
+      { name: "SQL injection explained (OWASP)", url: "https://owasp.org/www-community/attacks/SQL_Injection", desc: "Why you MUST use parameterised queries" },
+      { name: "HTTP status codes cheatsheet", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status", desc: "MDN reference — 200, 201, 400, 404, 500" }
+    ]
+  },
+  fe: {
+    title: "Front-end Developer (FE)",
+    short: "You build the pages users actually see. HTML + CSS + vanilla JavaScript — no framework. You call the API using fetch() based on the Contract.",
+    resp: [
+      "Draw wireframes BEFORE coding (signed off by the team)",
+      "Build pages that load real data from the API",
+      "Handle errors gracefully (what if the API returns 404?)",
+      "Peer review the other FE's pull requests",
+      "Fix bugs QA files on your pages",
+      "Be able to explain every line of code you committed"
+    ],
+    artefacts: [
+      "Wireframes (hand-drawn or Figma), dated before coding",
+      "Your share of the HTML/CSS/JS pages (~half)",
+      "Pull requests you created",
+      "Pull request reviews on the other FE's code"
+    ],
+    tools: [
+      { name: "VS Code", url: "https://code.visualstudio.com/" },
+      { name: "Live Server extension", url: "https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer" },
+      { name: "Figma (wireframes)", url: "https://www.figma.com/" },
+      { name: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools/" }
+    ],
+    tutorials: [
+      { name: "MDN: Using fetch", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", desc: "The one JS feature you'll use most — how to call an API from the browser" },
+      { name: "MDN: HTML forms guide", url: "https://developer.mozilla.org/en-US/docs/Learn/Forms", desc: "Every input, form submission, validation" },
+      { name: "MDN: async / await", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Promises", desc: "How fetch() returns results you can wait for" },
+      { name: "A simple CSS reset + sensible defaults", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS", desc: "MDN CSS learning path — enough CSS to make your pages readable" }
+    ]
+  },
+  qa: {
+    title: "QA / Tester",
+    short: "You make sure everything actually works. You write test scenarios from the Contract — BEFORE any code exists — and verify the product delivers what was promised.",
+    resp: [
+      "Write test scenarios from the Contract in session 3 (before code)",
+      "Run tests as endpoints land; log every bug as a GitHub Issue",
+      "Each bug report: what happened, what should happen, exact steps",
+      "Verify fixes — re-test after devs say 'done'",
+      "Weekly regression: full re-run of all tests after each sprint",
+      "Cross-team testing: test another team's product (session 10)"
+    ],
+    artefacts: [
+      "Test plan document (from Contract, dated session 3)",
+      "Bug log: GitHub Issues with severity and reproduction steps",
+      "Regression checklist (spreadsheet) with re-test dates",
+      "Cross-team test report (delivered to another team in session 10)"
+    ],
+    tools: [
+      { name: "GitHub Issues", url: "https://docs.github.com/en/issues" },
+      { name: "Postman or Insomnia (API testing)", url: "https://www.postman.com/" },
+      { name: "Swagger UI (FastAPI's auto-docs)", url: "https://swagger.io/tools/swagger-ui/" },
+      { name: "Google Sheets or Excel (regression checklist)", url: "#" }
+    ],
+    tutorials: [
+      { name: "How to write a good bug report", url: "https://www.browserstack.com/guide/how-to-write-a-bug-report", desc: "The structure teachers (and devs) expect" },
+      { name: "What is regression testing?", url: "https://www.browserstack.com/guide/regression-testing", desc: "Why you re-run old tests after every fix" },
+      { name: "Testing edge cases (practical examples)", url: "https://en.wikipedia.org/wiki/Edge_case", desc: "How to think about unusual inputs" },
+      { name: "Writing test scenarios from a spec", url: "https://www.guru99.com/test-scenario.html", desc: "From a contract/spec to a numbered test list" }
+    ]
+  },
+  joint: {
+    title: "Joint PM / QA (5-person teams)",
+    short: "You do both the PM and QA roles. Graded against BOTH rubrics (averaged). Scaled-down artefact requirements apply — see list.",
+    resp: [
+      "All PM responsibilities (see PM card)",
+      "All QA responsibilities (see QA card)",
+      "Scaled-down: DOR + DOD can be combined, regression checklist shorter, status reports every TWO weeks, cross-team report 1 page"
+    ],
+    artefacts: [
+      "All PM artefacts + all QA artefacts",
+      "Lighter formats permitted (see scale-downs below)"
+    ],
+    tools: [
+      { name: "All PM tools (see PM card)", url: "#" },
+      { name: "All QA tools (see QA card)", url: "#" }
+    ],
+    tutorials: [
+      { name: "Read PM card tutorials", url: "#", desc: "Click the PM card above for the PM reading list" },
+      { name: "Read QA card tutorials", url: "#", desc: "Click the QA card above for the QA reading list" }
+    ]
+  }
+};
+
+const roleDetail = document.getElementById('role-detail');
+document.querySelectorAll('.role-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const role = card.getAttribute('data-role');
+    const d = roleData[role];
+    roleDetail.classList.add('open');
+    roleDetail.innerHTML = `
+      <button class="role-close" onclick="document.getElementById('role-detail').classList.remove('open')">Close ×</button>
+      <h3>${d.title}</h3>
+      <p style="color:var(--text-dim); margin:4px 0 0; font-size:14px">${d.short}</p>
+      <div class="sub-h">Responsibilities</div>
+      <ul>${d.resp.map(r => `<li>${r}</li>`).join('')}</ul>
+      <div class="sub-h">Artefacts you produce (graded)</div>
+      <ul>${d.artefacts.map(r => `<li>${r}</li>`).join('')}</ul>
+      <div class="sub-h">Tools you'll use</div>
+      <div class="tool-list" style="margin-top:4px">
+        ${d.tools.map(t => t.url !== '#' ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : `<span style="color:var(--text-dim)">${t.name}</span>`).join('')}
+      </div>
+      <div class="sub-h">Tutorials &amp; references</div>
+      <ul class="link-list">
+        ${d.tutorials.map(t => `<li><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>${t.desc ? `<span class="link-desc">${t.desc}</span>` : ''}</li>`).join('')}
+      </ul>
+    `;
+    roleDetail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+
+// ===== Timeline =====
+const timelineData = [
+  { num:1, title:"Setup", phase:"Kick-off", milestone:false, lanes:[
+    { tag:'all', text:"Vocabulary pre-read discussed. Role assignments confirmed." },
+    { tag:'all', text:"Clone the starter repo from GitHub. Install FastAPI + VS Code." },
+    { tag:'all', text:"Make sure the starter FastAPI app runs on your laptop." }
+  ]},
+  { num:2, title:"Architecting", phase:"Planning", milestone:false, lanes:[
+    { tag:'all', text:"Agree on the Study Group Finder MVP scope (see brief)." },
+    { tag:'be', text:"Draft the Contract — list every endpoint, inputs, outputs." },
+    { tag:'fe', text:"Co-draft the Contract. Think about which pages need which data." },
+    { tag:'pm', text:"Start writing tickets. Create the Kanban board." }
+  ]},
+  { num:3, title:"Architecting", phase:"Planning", milestone:false, lanes:[
+    { tag:'all', text:"Contract signed off by whole team." },
+    { tag:'pm', text:"DOR + DOD finalised. Kanban board populated with all tickets." },
+    { tag:'fe', text:"Wireframes drawn for each page." },
+    { tag:'qa', text:"Test plan drafted from the Contract — BEFORE code exists." }
+  ]},
+  { num:4, title:"Build sprint 1", phase:"Build", milestone:false, lanes:[
+    { tag:'be', text:"Build first endpoints on feature branches. Open PRs." },
+    { tag:'fe', text:"Build first pages. Use mock responses matching the Contract." },
+    { tag:'qa', text:"Run tests against endpoints as they land." }
+  ]},
+  { num:5, title:"Build sprint 1 (continued)", phase:"Build", milestone:false, lanes:[
+    { tag:'all', text:"Peer reviews between BE pair and FE pair." },
+    { tag:'fe', text:"Connect pages to the real API (no more mocks)." },
+    { tag:'qa', text:"First bug log entries. Issues opened." }
+  ]},
+  { num:6, title:"Mid-project check", phase:"CHECK", milestone:true, lanes:[
+    { tag:'all', text:"15-minute team check with the teacher — attendance mandatory." },
+    { tag:'pm', text:"Walk through the Kanban board: what's done, what's next, what's blocked." },
+    { tag:'be', text:"Explain one endpoint, including the SQL behind it." },
+    { tag:'fe', text:"Explain one page and the fetch() call." },
+    { tag:'qa', text:"Explain one test scenario and what it covers." }
+  ]},
+  { num:7, title:"Build sprint 2", phase:"Build", milestone:false, lanes:[
+    { tag:'all', text:"Core features done. Peer reviews on all remaining code." },
+    { tag:'pm', text:"Reshuffle priorities if needed. Start user guide." }
+  ]},
+  { num:8, title:"Build sprint 2 (continued)", phase:"Build", milestone:false, lanes:[
+    { tag:'all', text:"Polish pass. Real integration across BE and FE." },
+    { tag:'qa', text:"Full regression pass of everything so far." }
+  ]},
+  { num:9, title:"Integration", phase:"Integrate", milestone:false, lanes:[
+    { tag:'all', text:"Everything connected. All MVP features working end-to-end." },
+    { tag:'qa', text:"Regression testing. Bug fixes land on new PRs." },
+    { tag:'pm', text:"System docs + user guide + architecture diagram complete." }
+  ]},
+  { num:10, title:"Cross-team testing", phase:"Verify", milestone:false, lanes:[
+    { tag:'qa', text:"Your QA tests ANOTHER team's finished product. Delivers a bug report." },
+    { tag:'all', text:"Your team receives bug reports from the OTHER team's QA. Fix them." }
+  ]},
+  { num:11, title:"Final fixes", phase:"Finalise", milestone:false, lanes:[
+    { tag:'all', text:"Last bugs cleared." },
+    { tag:'pm', text:"Rehearse the final presentation with the team." }
+  ]},
+  { num:12, title:"Polish", phase:"Finalise", milestone:false, lanes:[
+    { tag:'all', text:"Documentation complete. AI-use report assembled." },
+    { tag:'pm', text:"Final presentation ready. Peer assessments completed privately." }
+  ]},
+  { num:13, title:"Delivery check + presentation", phase:"DELIVERY", milestone:true, lanes:[
+    { tag:'all', text:"15-min team check + presentation — attendance mandatory." },
+    { tag:'pm', text:"Presents the finished product." },
+    { tag:'be', text:"Explains one endpoint with code visible." },
+    { tag:'fe', text:"Explains one page with code visible." },
+    { tag:'qa', text:"Presents test results and known bugs." }
+  ]}
+];
+
+const timelineEl = document.getElementById('timeline');
+timelineEl.innerHTML = timelineData.map((t, i) => `
+  <div class="timeline-item${t.milestone ? ' milestone' : ''}" data-i="${i}">
+    <div class="ti-head">
+      <div class="ti-num">${t.num}</div>
+      <div class="ti-title">${t.title}</div>
+      <div class="ti-phase">${t.phase}</div>
+    </div>
+    <div class="ti-body">
+      ${t.lanes.map(l => `<div class="lane-row"><div class="lane-tag ${l.tag}">${l.tag === 'all' ? 'All' : l.tag.toUpperCase()}</div><div>${l.text}</div></div>`).join('')}
+    </div>
+  </div>
+`).join('');
+document.querySelectorAll('.timeline-item').forEach(item => {
+  item.addEventListener('click', () => item.classList.toggle('open'));
+});
+
+// ===== Vocabulary =====
+const vocabData = [
+  { cat:"How the web works", terms:[
+    { term:"Client", defn:"A program that asks for something (usually a browser running your front-end).", ex:"Chrome opening a web page." },
+    { term:"Server", defn:"A program that answers requests from clients. Your back-end is a server.", ex:"FastAPI running on your laptop at http://127.0.0.1:8000" },
+    { term:"HTTP", defn:"The language clients and servers use to talk — just text sent between programs.", ex:"GET /subjects HTTP/1.1" },
+    { term:"HTTP method", defn:"What kind of action: GET (read), POST (create), PUT (update), DELETE (remove).", ex:"GET /groups retrieves groups; POST /groups creates one." },
+    { term:"Request", defn:"Something the client sends to the server — method, URL, sometimes data.", ex:"" },
+    { term:"Response", defn:"What the server sends back — status code and usually some data.", ex:"" },
+    { term:"Status code", defn:"3-digit number in a response. 200=OK, 201=created, 400=bad request, 404=not found, 500=server crashed.", ex:"" },
+    { term:"JSON", defn:"Data format between client and server — looks like Python dictionaries.", ex:'{"name": "Physics", "max_members": 5}' }
+  ]},
+  { cat:"API concepts", terms:[
+    { term:"API", defn:"The set of URLs your back-end offers. In this project, your FastAPI server IS the API.", ex:"" },
+    { term:"Endpoint", defn:"One specific URL + method in your API. Each endpoint does one thing.", ex:"GET /groups/5/members is one endpoint." },
+    { term:"Parameter", defn:"A value you pass to an endpoint — in the URL, after a ?, or in the JSON body.", ex:"In GET /groups/5, the '5' is a path parameter." },
+    { term:"Swagger UI", defn:"The auto-generated API docs page FastAPI creates. Lists every endpoint. In our project, this IS the Contract.", ex:"http://127.0.0.1:8000/docs" }
+  ]},
+  { cat:"Process", terms:[
+    { term:"Contract", defn:"Written agreement between BE and FE about every endpoint — URL, method, inputs, outputs. Lets both sides build in parallel.", ex:"" },
+    { term:"Sprint", defn:"A short, focused period of work with a clear goal.", ex:"Sessions 4-5 and 7-8 are sprints in this project." },
+    { term:"Agile", defn:"Software-development style: build small working pieces quickly, get feedback, adjust.", ex:"" },
+    { term:"Stand-up", defn:"5-min meeting at the start of a session: what I did, what I will do, what's blocking me.", ex:"" },
+    { term:"Kanban board", defn:"Board with columns 'To Do', 'In Progress', 'Done'. Tickets move across. We use GitHub Projects.", ex:"" },
+    { term:"Ticket (Issue)", defn:"One unit of work on the Kanban board. Small enough to finish in 1-2 sessions.", ex:"Ticket: 'Add POST /groups endpoint'" },
+    { term:"Backlog", defn:"Tickets not yet started — 'To Do' + future. Prioritised by the PM.", ex:"" },
+    { term:"DOR", defn:"Definition of Ready — checklist a ticket must pass BEFORE a dev starts on it.", ex:"" },
+    { term:"DOD", defn:"Definition of Done — checklist a ticket must pass BEFORE moving to 'Done'.", ex:"" }
+  ]},
+  { cat:"GitHub & code", terms:[
+    { term:"Repository (repo)", defn:"Folder of code tracked by Git. Each team has one repo on GitHub.", ex:"" },
+    { term:"Commit", defn:"Saved snapshot of your code at a point in time. Commit often.", ex:"" },
+    { term:"Branch", defn:"Separate line of work. You make a branch to build a feature without affecting main.", ex:"" },
+    { term:"Pull Request (PR)", defn:"A request to merge your branch into main. The other dev reviews your code in the PR.", ex:"" },
+    { term:"Code review", defn:"The other dev reads your PR, comments, approves or asks for changes. Every PR needs one peer review in this project.", ex:"" },
+    { term:"Merge", defn:"Combining two branches so their changes are together. We merge feature branches into main after review.", ex:"" },
+    { term:"Main branch", defn:"The branch that holds the 'real' version of the code. Nobody pushes to main directly — all changes go through PRs.", ex:"" }
+  ]},
+  { cat:"Testing & QA", terms:[
+    { term:"Test case", defn:"A specific thing to check, with expected result.", ex:"POST /groups with missing name should return 400." },
+    { term:"Bug", defn:"The product doesn't do what it should. Bug report says what happened, what should have happened, and how to reproduce it.", ex:"" },
+    { term:"Edge case", defn:"A rare, unusual, or boundary condition.", ex:"Joining a group already at max members." },
+    { term:"Regression testing", defn:"Re-running old tests after a fix to make sure the fix didn't break anything else.", ex:"" },
+    { term:"Cross-team testing", defn:"Your QA tests another team's finished product. Session 10.", ex:"" }
+  ]}
+];
+
+const vocabListEl = document.getElementById('vocabList');
+vocabListEl.innerHTML = vocabData.map(c =>
+  `<div class="vocab-category">
+    <h3>${c.cat}</h3>
+    ${c.terms.map(t => `
+      <div class="vocab-item" data-search="${(t.term + ' ' + t.defn).toLowerCase()}">
+        <span class="term">${t.term}</span>
+        <span class="defn">— ${t.defn}</span>
+        ${t.ex ? `<span class="ex">Example: ${t.ex}</span>` : ''}
+      </div>
+    `).join('')}
+  </div>`
+).join('');
+
+const vocabSearch = document.getElementById('vocabSearch');
+vocabSearch.addEventListener('input', () => {
+  const q = vocabSearch.value.trim().toLowerCase();
+  document.querySelectorAll('.vocab-item').forEach(item => {
+    const match = !q || item.getAttribute('data-search').includes(q);
+    item.classList.toggle('hidden', !match);
+  });
+  // Hide categories with no visible items
+  document.querySelectorAll('.vocab-category').forEach(cat => {
+    const visibleCount = cat.querySelectorAll('.vocab-item:not(.hidden)').length;
+    cat.style.display = visibleCount === 0 ? 'none' : '';
+  });
+});
+
+// ===== FAQ =====
+const faqData = [
+  { q: "My FastAPI server won't start. It says 'port already in use'.", a: "Something else is already running on port 8000. Either close the previous process (terminal: Ctrl+C in the window that started it), or run uvicorn with --port 8001 instead." },
+  { q: "My fetch() call works but shows CORS errors in the console.", a: "FastAPI needs CORS enabled for the browser to talk to it. The starter repo already includes this — if you removed it, add back the CORSMiddleware block from main.py." },
+  { q: "The other dev merged something and now my branch won't merge.", a: "That's a merge conflict. Pull the latest main into your branch (git pull origin main), open the conflicting files in VS Code — it shows both versions. Pick which lines to keep, save, commit, push again." },
+  { q: "I accidentally pushed to main.", a: "Tell your team. Don't try to fix it alone — ask the teacher. For small changes, no harm done. For large ones, we revert." },
+  { q: "My endpoint returns the right data in Swagger but my page shows nothing.", a: "Open DevTools (F12) → Network tab → refresh the page. You'll see the fetch() call. Check: did it 200? Is the JSON shape what your code expects?" },
+  { q: "The SQL B-project database isn't being read by my API.", a: "Check the path in your database connection string. Relative paths are relative to where you run uvicorn, NOT where your main.py lives. Use an absolute path or run uvicorn from the project root." },
+  { q: "The whole project feels like too much work.", a: "That's why there are 4 roles and 13 sessions. Talk to your PM — if a ticket is too big, it needs splitting. Talk to the teacher at the mid-project check if the whole scope feels wrong." }
+];
+document.getElementById('faqList').innerHTML = faqData.map(f => `
+  <div class="faq-item">
+    <div class="faq-q">${f.q}</div>
+    <div class="faq-a">${f.a}</div>
+  </div>
+`).join('');
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+
+// ===== Click-away closes role detail =====
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.role-card') && !e.target.closest('.role-detail')) {
+    // keep it open — only close via the Close button
+  }
+});
+</script>
+
+</body>
+</html>
