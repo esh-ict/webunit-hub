@@ -627,6 +627,7 @@ footer {
       <a href="#roles">Roles</a>
       <a href="#contract">Contract</a>
       <a href="#dor-dod">DOR / DOD</a>
+      <a href="#ai-policy">AI Policy</a>
       <a href="#timeline">Timeline</a>
       <a href="#github">GitHub</a>
       <a href="#vocab">Vocabulary</a>
@@ -923,6 +924,136 @@ footer {
       <div class="check-item"><input type="checkbox" id="dod6"><label for="dod6">Contract updated if the API changed</label></div>
       <div class="check-item"><input type="checkbox" id="dod7"><label for="dod7">QA tested and marked passing</label></div>
     </div>
+  </div>
+</section>
+
+<!-- AI POLICY -->
+<section id="ai-policy">
+  <h2>AI-Use Policy</h2>
+  <p class="section-lead">
+    You may use AI. You must disclose it. You must be able to explain anything you submit.
+    This section covers the whole policy — read it before you touch anything.
+  </p>
+
+  <div class="card" style="margin-bottom: 20px;">
+    <h3 style="margin-top:0">Why this policy exists</h3>
+    <p style="margin-bottom:0; color:var(--text-dim)">
+      In this unit, coding is not what we assess — the process of building software with a team is.
+      AI can help you code faster; it cannot replace understanding your team's contract, running a sprint,
+      delivering to a Definition of Done, or explaining your work. Those things are what this unit teaches,
+      and what still matter in a world where AI writes code.
+      This policy keeps the assessment fair and protects the meaning of your grade.
+    </p>
+  </div>
+
+  <h3 style="font-size:16px; font-weight:700; margin-bottom:12px">The three principles</h3>
+  <div class="card-row" style="margin-bottom:24px">
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <h3 style="margin-top:0; font-size:14px">1. You may use AI</h3>
+      <p style="margin-bottom:0; color:var(--text-dim); font-size:13.5px">You are not being asked to pretend it doesn't exist.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <h3 style="margin-top:0; font-size:14px">2. You must disclose</h3>
+      <p style="margin-bottom:0; color:var(--text-dim); font-size:13.5px">Honestly and in enough detail to be checked.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <h3 style="margin-top:0; font-size:14px">3. You must be able to explain</h3>
+      <p style="margin-bottom:0; color:var(--text-dim); font-size:13.5px">Whether AI helped or not — if you can't explain it, you can't claim it.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px; font-weight:700; margin-bottom:12px">The green / yellow / red rules</h3>
+
+  <div style="background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 16px 20px; border-radius: var(--radius-sm); margin-bottom: 12px;">
+    <div style="font-weight:700; color:#2e7d32; margin-bottom:8px">🟢 GREEN — always allowed</div>
+    <div style="font-size:13.5px; margin-bottom:8px">These uses genuinely help you learn. Declare them briefly in your log.</div>
+    <ul style="margin:0; padding-left:20px; font-size:13.5px;">
+      <li>Asking AI to explain a concept you find confusing</li>
+      <li>Asking AI to help you understand an error message</li>
+      <li>Asking AI to help debug a specific piece of code YOU wrote</li>
+      <li>Asking AI to polish, reformat or spellcheck your writing</li>
+      <li>Asking AI to suggest edge cases to test (as QA)</li>
+      <li>Asking AI to brainstorm feature ideas at the architecture stage</li>
+    </ul>
+  </div>
+
+  <div style="background: #fff8e1; border-left: 4px solid #f9a825; padding: 16px 20px; border-radius: var(--radius-sm); margin-bottom: 12px;">
+    <div style="font-weight:700; color:#f9a825; margin-bottom:8px">🟡 YELLOW — allowed with heavy editing</div>
+    <div style="font-size:13.5px; margin-bottom:8px">These uses can speed you up, but the output must be substantially rewritten by you before submission. Declare them in detail.</div>
+    <ul style="margin:0; padding-left:20px; font-size:13.5px;">
+      <li>Asking AI to draft a small snippet of code — then adapt it to your project</li>
+      <li>Asking AI to draft a first version of a document (ticket, DOR, DOD, test plan) — then rewrite in your team's voice</li>
+      <li>Asking AI to explain how a specific library function works using your own code as example</li>
+    </ul>
+    <div style="font-size:12.5px; margin-top:8px; font-style:italic; color:var(--text-dim)">
+      Test: if I look at your submission and the AI's output side by side, they should NOT look like the same document.
+    </div>
+  </div>
+
+  <div style="background: #ffebee; border-left: 4px solid #c62828; padding: 16px 20px; border-radius: var(--radius-sm); margin-bottom: 24px;">
+    <div style="font-weight:700; color:#c62828; margin-bottom:8px">🔴 RED — not allowed at all</div>
+    <div style="font-size:13.5px; margin-bottom:8px">These uses cross from "AI helping me" to "AI doing my job".</div>
+    <ul style="margin:0; padding-left:20px; font-size:13.5px;">
+      <li>Copying AI-generated code directly into your project (endpoints, functions, whole files)</li>
+      <li>Pasting the project brief into AI and submitting whatever it produces</li>
+      <li>Asking AI to design your team's architecture, database schema, or API contract</li>
+      <li>Using AI to write entire test suites, sprint plans or reports without meaningful editing</li>
+      <li>Asking AI to "complete the project" or "do task 4 for me"</li>
+    </ul>
+  </div>
+
+  <h3 style="font-size:16px; font-weight:700; margin-bottom:12px">How to disclose — the AI Use Log</h3>
+  <p style="color:var(--text-dim); font-size:14px; margin-bottom:12px">
+    Each student keeps an individual log throughout the project. Simple format:
+  </p>
+  <div style="overflow-x:auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:12px">
+    <table style="width:100%; border-collapse:collapse; font-size:13px">
+      <thead>
+        <tr style="background:var(--accent-soft)">
+          <th style="text-align:left; padding:8px 12px; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.04em">Date</th>
+          <th style="text-align:left; padding:8px 12px; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.04em">Category</th>
+          <th style="text-align:left; padding:8px 12px; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.04em">What I asked</th>
+          <th style="text-align:left; padding:8px 12px; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.04em">What I did with the answer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 12px">01 Feb</td><td style="padding:8px 12px">🟢 Green</td><td style="padding:8px 12px">Asked ChatGPT to explain what CORS is</td><td style="padding:8px 12px">Read, understood, no code changes</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 12px">03 Feb</td><td style="padding:8px 12px">🟡 Yellow</td><td style="padding:8px 12px">Asked ChatGPT to draft a DOR for user login</td><td style="padding:8px 12px">Used structure, replaced fields with ours, added team's acceptance criteria</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 12px">05 Feb</td><td style="padding:8px 12px">🟢 Green</td><td style="padding:8px 12px">Pasted Python error, asked what it meant</td><td style="padding:8px 12px">Understood missing import; added it myself</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--text-dim); font-size:13px; margin-bottom:24px">
+    Format: a Word doc or OneNote page named <code>[YourName]_AI_Log.docx</code>. Update it live — not at the end.
+    At delivery, your PM collects every log and combines them into the team's final AI Use Report.
+  </p>
+
+  <h3 style="font-size:16px; font-weight:700; margin-bottom:12px">Consequences</h3>
+  <div style="overflow-x:auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:12px">
+    <table style="width:100%; border-collapse:collapse; font-size:13.5px">
+      <thead>
+        <tr style="background:var(--accent-soft)">
+          <th style="text-align:left; padding:10px 14px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.04em">Situation</th>
+          <th style="text-align:left; padding:10px 14px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.04em">Consequence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px">🟢 Green use, disclosed</td><td style="padding:8px 14px">No penalty — expected pattern</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px">🟡 Yellow use, disclosed with detail</td><td style="padding:8px 14px">No penalty</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px">🔴 Red use, disclosed honestly</td><td style="padding:8px 14px">Artefact receives 0 points. No further penalty — honesty protected.</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px">Any AI use, undisclosed</td><td style="padding:8px 14px">Artefact receives 0 AND you lose 0.5 from your individual grade</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px">Cannot explain your own artefact at a check</td><td style="padding:8px 14px">That artefact receives 0 regardless of what your log says</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px">Whole team submits identical logs</td><td style="padding:8px 14px">All logs treated as unreliable; team-check outcomes weighed more heavily</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-style:italic; color:var(--text-dim); font-size:13.5px; margin-bottom:24px">
+    If you're unsure whether a use is green / yellow / red, ask the teacher before doing it, not after. "I wasn't sure" is not a defence at grading time.
+  </p>
+
+  <div class="alert">
+    <strong>A final note:</strong> This policy is not designed to catch you out. It's designed to protect the meaning of your grade in a world where anyone can ask AI to build a project. If you follow the green rules, disclose what you use, and can explain your own work, you will not run into any of the consequences above. The most successful teams use AI heavily but honestly — they move fast, know what their AI outputs do, and build things they're genuinely proud of. Aim for that.
   </div>
 </section>
 
