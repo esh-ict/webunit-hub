@@ -827,8 +827,39 @@ footer {
     FastAPI auto-generates a live version of your Contract at <code>/docs</code> (Swagger UI). Keep both in sync.
   </p>
 
+  <h3 style="margin-top:28px; font-size:16px; font-weight:700">The MVP endpoints (your starting point)</h3>
+  <p style="color:var(--text-dim); font-size:13.5px; margin-bottom:12px">
+    These 11 endpoints cover the full MVP. Your team can add, split, rename or combine — but update both sides (BE builds, FE consumes) together.
+  </p>
+
+  <div style="overflow-x:auto; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:24px">
+    <table style="width:100%; border-collapse:collapse; font-size:13.5px">
+      <thead>
+        <tr style="background:var(--accent-soft)">
+          <th style="text-align:left; padding:10px 14px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.04em">Method</th>
+          <th style="text-align:left; padding:10px 14px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.04em">URL</th>
+          <th style="text-align:left; padding:10px 14px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.04em">What it does</th>
+          <th style="text-align:left; padding:10px 14px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:0.04em">Used by (FE page)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--be); font-weight:600">GET</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/subjects</td><td style="padding:8px 14px">List all subjects</td><td style="padding:8px 14px; color:var(--text-dim)">Browse page, Create Group form</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--be); font-weight:600">GET</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups</td><td style="padding:8px 14px">List all study groups</td><td style="padding:8px 14px; color:var(--text-dim)">Browse page</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--qa); font-weight:600">POST</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups</td><td style="padding:8px 14px">Create a new study group</td><td style="padding:8px 14px; color:var(--text-dim)">Create Group form</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--be); font-weight:600">GET</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups/{group_id}</td><td style="padding:8px 14px">Get details of one group</td><td style="padding:8px 14px; color:var(--text-dim)">Group Details page</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--be); font-weight:600">GET</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups/{group_id}/members</td><td style="padding:8px 14px">List members of a group</td><td style="padding:8px 14px; color:var(--text-dim)">Group Details page</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--qa); font-weight:600">POST</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups/{group_id}/join</td><td style="padding:8px 14px">Current user joins the group</td><td style="padding:8px 14px; color:var(--text-dim)">Group Details page (Join button)</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--qa); font-weight:600">DELETE</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups/{group_id}/leave</td><td style="padding:8px 14px">Current user leaves the group</td><td style="padding:8px 14px; color:var(--text-dim)">Group Details page (Leave button)</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--be); font-weight:600">GET</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups/{group_id}/sessions</td><td style="padding:8px 14px">List sessions of a group</td><td style="padding:8px 14px; color:var(--text-dim)">Group Details page</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--qa); font-weight:600">POST</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/groups/{group_id}/sessions</td><td style="padding:8px 14px">Create a new session for a group</td><td style="padding:8px 14px; color:var(--text-dim)">Create Session form</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--be); font-weight:600">GET</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/users/me</td><td style="padding:8px 14px">Get the current user's profile</td><td style="padding:8px 14px; color:var(--text-dim)">Profile page, nav bar</td></tr>
+        <tr style="border-top:1px solid var(--border)"><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace; color:var(--qa); font-weight:600">POST</td><td style="padding:8px 14px; font-family:'JetBrains Mono',monospace">/users</td><td style="padding:8px 14px">Register a new user</td><td style="padding:8px 14px; color:var(--text-dim)">Signup form</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="card">
-    <h3>Example: <code>POST /groups</code></h3>
+    <h3>Example contract entry: <code>POST /groups</code></h3>
     <p><strong>Purpose:</strong> Create a new study group with the current user as creator and first member.</p>
     <p><strong>Request body:</strong></p>
 <pre>{
