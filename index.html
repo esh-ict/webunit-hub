@@ -655,6 +655,7 @@ footer {
       <a href="#dor-dod">DOR / DOD</a>
       <a href="#ai-policy">AI Policy</a>
       <a href="#timeline">Timeline</a>
+      <a href="#setup">Setup</a>
       <a href="#github">GitHub</a>
       <a href="#vocab">Vocabulary</a>
       <a href="#faq">FAQ</a>
@@ -1093,6 +1094,69 @@ footer {
   <div class="timeline" id="timeline"></div>
 </section>
 
+<!-- SETUP -->
+<section id="setup">
+  <h2>Set up your laptop</h2>
+  <p class="section-lead">
+    Before you can clone or run anything, every student needs these on their own laptop — whatever role you take. Install only what's missing; you probably already have a browser and might have VS Code. Role-specific tools (Python, DB Browser, Postman, Live Server) come after and only for the roles that need them — see the Roles section.
+  </p>
+
+  <div class="card-row" style="grid-template-columns: 1fr; gap:16px;">
+
+    <div class="card">
+      <h3>1. A terminal (command line)</h3>
+      <p style="font-size:14px; margin:4px 0 10px">The text window where you type Git commands. Nothing to download — every OS has one built in.</p>
+      <ul style="font-size:14px; margin:0; padding-left:20px; line-height:1.7">
+        <li><strong>Mac:</strong> open <strong>Terminal</strong> (press ⌘ + Space, type "Terminal")</li>
+        <li><strong>Windows:</strong> open <strong>Windows Terminal</strong> or <strong>PowerShell</strong> from the Start menu. (If you install Git below, you'll also get <strong>Git Bash</strong> — use that one for Git commands.)</li>
+        <li><strong>Linux:</strong> your Terminal app (usually Ctrl + Alt + T)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Git</h3>
+      <p style="font-size:14px; margin:4px 0 10px">The tool that moves code between GitHub and your laptop. Needed by <strong>every role</strong>.</p>
+      <ul style="font-size:14px; margin:0; padding-left:20px; line-height:1.7">
+        <li><strong>Mac:</strong> in Terminal, type <code>git --version</code>. If it says "command not found" it will offer to install <strong>Command Line Tools for Xcode</strong> — accept the prompt. If Software Update fails (common), download the installer manually from <a href="https://developer.apple.com/download/all/" target="_blank" rel="noopener">developer.apple.com/download</a> (free Apple ID required — search for "Command Line Tools").</li>
+        <li><strong>Windows:</strong> download <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">Git for Windows</a> and accept all defaults. This installs both Git itself and Git Bash.</li>
+        <li><strong>Linux:</strong> <code>sudo apt install git</code> (Ubuntu/Debian) or your distro's equivalent.</li>
+      </ul>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:10px">Verify: <code>git --version</code> should print 2.x.x or higher.</p>
+    </div>
+
+    <div class="card">
+      <h3>3. A GitHub account</h3>
+      <p style="font-size:14px; margin:4px 0 10px">Needed by <strong>every role</strong>. Sign up with your <strong>school email</strong>.</p>
+      <ul style="font-size:14px; margin:0; padding-left:20px; line-height:1.7">
+        <li>Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>, use your school email, pick a professional-ish username (future employers will see it).</li>
+        <li>Verify the email confirmation.</li>
+        <li>Give your GitHub username to the teacher so they can invite you as a collaborator on the team repo.</li>
+        <li>Accept the collaborator invite that arrives in your email.</li>
+        <li>You'll also need a <strong>Personal Access Token</strong> the first time you push — create one at <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> with the <code>repo</code> scope (GitHub removed password authentication in 2021).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>4. VS Code <span style="font-size:13px; color:var(--text-dim); font-weight:normal;">— for BE, FE, QA (not strictly needed for PM)</span></h3>
+      <p style="font-size:14px; margin:4px 0 10px">The code editor almost everyone uses for this stack.</p>
+      <ul style="font-size:14px; margin:0; padding-left:20px; line-height:1.7">
+        <li>Download from <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> and run the installer.</li>
+        <li><strong>Mac tip:</strong> inside VS Code, press ⌘ + Shift + P, type "shell command", and pick <em>"Install 'code' command in PATH"</em>. Then <code>code .</code> in Terminal opens the current folder in VS Code.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5. A modern browser</h3>
+      <p style="font-size:14px; margin:4px 0 10px">Chrome or Edge — mainly because DevTools and tutorials show Chrome. Firefox and Safari also work. You probably already have one of these.</p>
+    </div>
+
+  </div>
+
+  <div class="alert" style="margin-top:16px">
+    <strong>Role-specific installs come next.</strong> After the five above, add only what your role needs — see the Roles section for each role's tool list. BE adds Python + DB Browser + Postman; FE adds the Live Server extension; QA adds Postman; PM is done.
+  </div>
+</section>
+
 <!-- GITHUB -->
 <section id="github">
   <h2>GitHub essentials</h2>
@@ -1100,12 +1164,42 @@ footer {
     You'll use GitHub for code, Kanban (Projects), and bug tracking (Issues). You don't need to be a Git expert — you need these 6 commands and the browser interface. Everyone on the team does the pre-read tutorial before session 3.
   </p>
 
+  <div style="background:var(--surface-2); border-radius:var(--radius-sm); padding:20px; margin:16px 0;">
+    <h3 style="margin-top:0">Why there are two copies of the code</h3>
+    <p style="font-size:14px; margin:8px 0">
+      Your code lives in <strong>two places at once</strong>: on GitHub (the shared copy everyone sees) and on your laptop (your working copy). You cannot run Python, open a page with Live Server, or edit code properly from github.com — those things need the files on your machine. Git is the tool that keeps the two copies in sync.
+    </p>
+
+    <div style="background:var(--surface); border-radius:var(--radius-sm); padding:16px; margin:12px 0; overflow-x:auto;">
+      <pre style="margin:0; font-size:13px; line-height:1.6; background:transparent; padding:0; border:0;">┌──────────────────┐   git clone (first time)    ┌──────────────────┐
+│     GitHub       │ ◄── git pull (get updates) ──  │  Your laptop     │
+│   shared copy    │                                │   your copy      │
+│  (team.github    │ ─── git push (send work) ──►   │  (edit + run)    │
+│    .com/repo)    │                                │                  │
+└──────────────────┘                                └──────────────────┘</pre>
+    </div>
+
+    <h4 style="margin-top:16px; margin-bottom:8px; font-size:14px;">How to clone your team's repo (first time only)</h4>
+    <ol style="font-size:14px; margin:0; padding-left:20px; line-height:1.7;">
+      <li>Open your team's repo on github.com (your teacher invited you as a collaborator).</li>
+      <li>Click the green <strong>&lt;&gt; Code</strong> button (top-right of the file list).</li>
+      <li>Make sure the <strong>HTTPS</strong> tab is selected (not SSH or GitHub CLI).</li>
+      <li>Copy the URL (it looks like <code>https://github.com/esh-ict/webunit-team-s7a.git</code>).</li>
+      <li>Open your terminal and <code>cd</code> into the folder where you want the code (e.g. <code>cd ~/Desktop/ESH/ICT/S7</code>).</li>
+      <li>Run: <code>git clone &lt;paste the URL&gt;</code></li>
+      <li>You now have a folder with the same name as the repo. <code>cd</code> into it and open it in VS Code: <code>code .</code></li>
+    </ol>
+    <p style="font-size:13px; color:var(--text-dim); margin-top:10px;">
+      First-time push asks for your GitHub username and a <strong>Personal Access Token</strong> (not your password — GitHub removed password auth in 2021). Create one at <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> with the <code>repo</code> scope.
+    </p>
+  </div>
+
   <div class="card-row">
     <div class="card">
       <h3>6 commands you actually need</h3>
-<pre>git clone &lt;url&gt;              # get the repo
-git pull                      # get latest changes
-git checkout -b feat/my-work  # new branch
+<pre>git clone &lt;url&gt;              # first time — download the repo
+git pull                      # get teammates' latest changes
+git checkout -b feat/my-work  # start a new branch for your work
 git add . &amp;&amp; git commit -m "msg"
 git push -u origin feat/my-work
 # then open a Pull Request on github.com</pre>
