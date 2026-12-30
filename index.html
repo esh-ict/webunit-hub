@@ -1646,7 +1646,17 @@ const roleData = {
       { name: "GitHub Projects Quickstart", url: "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects", desc: "Setting up the board, adding tickets, moving columns" },
       { name: "Writing good acceptance criteria", url: "https://www.atlassian.com/agile/project-management/user-stories", desc: "Atlassian guide to the 'As a user, I want... so that...' format" },
       { name: "What is Agile?", url: "https://www.atlassian.com/agile", desc: "Short intro to the workflow you're running" }
-    ]
+    ],
+    stackCheck: `<div class="sub-h">First-time stack check</div>
+      <ol style="margin:4px 0; padding-left:20px; font-size:14px; line-height:1.7">
+        <li>Open your team repo on github.com.</li>
+        <li>Click the <strong>Projects</strong> tab (top navigation).</li>
+        <li>Click the green <strong>New project</strong> button.</li>
+        <li>Pick the <strong>Board</strong> template (not Table or Roadmap).</li>
+        <li>Name it (e.g. <code>S7A Sprint Board</code>) → <strong>Create</strong>.</li>
+        <li>You'll see three default columns: <strong>Todo</strong>, <strong>In Progress</strong>, <strong>Done</strong>. Keep them.</li>
+      </ol>
+      <p style="font-size:12.5px; color:var(--text-dim); margin-top:6px; font-style:italic">✓ Board with 3 columns = ready. You'll add ticket cards in session 2 — one per MVP endpoint from the Contract.</p>`
   },
   be: {
     title: "Back-end Developer (BE)",
@@ -1682,7 +1692,17 @@ const roleData = {
       { name: "FastAPI + SQLite (official)", url: "https://fastapi.tiangolo.com/tutorial/sql-databases/", desc: "Connecting your API to a SQLite file" },
       { name: "SQL injection explained (OWASP)", url: "https://owasp.org/www-community/attacks/SQL_Injection", desc: "Why you MUST use parameterised queries" },
       { name: "HTTP status codes cheatsheet", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status", desc: "MDN reference — 200, 201, 400, 404, 500" }
-    ]
+    ],
+    stackCheck: `<div class="sub-h">First-time stack check</div>
+      <p style="font-size:14px; margin:4px 0">In Terminal, from your cloned team repo folder, type each line and press Enter:</p>
+      <pre style="font-size:13px; padding:10px; margin:6px 0;">cd backend
+python -m venv venv
+source venv/bin/activate      # Mac/Linux
+# or:  venv\\Scripts\\activate  # Windows
+pip install -r requirements.txt</pre>
+      <p style="font-size:14px; margin:6px 0">You should see <code>(venv)</code> appear at the start of your Terminal prompt after activating.</p>
+      <p style="font-size:12.5px; color:var(--text-dim); margin-top:6px; font-style:italic">✓ No errors = BE stack ready. You can't run <code>uvicorn</code> yet — the database file doesn't exist. It gets created from your team's SQL B-project decision (see hub → Setup → "Your team's database").</p>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:6px"><em>What's venv?</em> A private Python sandbox for this project — installing packages here doesn't affect your system Python.</p>`
   },
   fe: {
     title: "Front-end Developer (FE)",
@@ -1715,7 +1735,16 @@ const roleData = {
       { name: "MDN: HTML forms guide", url: "https://developer.mozilla.org/en-US/docs/Learn/Forms", desc: "Every input, form submission, validation" },
       { name: "MDN: async / await", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Promises", desc: "How fetch() returns results you can wait for" },
       { name: "A simple CSS reset + sensible defaults", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS", desc: "MDN CSS learning path — enough CSS to make your pages readable" }
-    ]
+    ],
+    stackCheck: `<div class="sub-h">First-time stack check</div>
+      <ol style="margin:4px 0; padding-left:20px; font-size:14px; line-height:1.7">
+        <li>In VS Code, confirm the <strong>Live Server</strong> extension is installed (Extensions sidebar on the left → search "Live Server" → Install if missing).</li>
+        <li>In the file explorer (left sidebar), <strong>right-click</strong> on <code>frontend/index.html</code>.</li>
+        <li>Pick <strong>Open with Live Server</strong>.</li>
+        <li>Your default browser opens to something like <code>http://127.0.0.1:5500/frontend/index.html</code>.</li>
+      </ol>
+      <p style="font-size:12.5px; color:var(--text-dim); margin-top:6px; font-style:italic">✓ You see the starter page = FE stack ready.</p>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:6px"><em>Why Live Server?</em> It serves files from a tiny local web server and auto-refreshes the browser on save. Opening the file directly (<code>file://…</code>) would break CORS calls to the API later.</p>`
   },
   qa: {
     title: "QA / Tester",
@@ -1748,6 +1777,15 @@ const roleData = {
       { name: "Testing edge cases (practical examples)", url: "https://en.wikipedia.org/wiki/Edge_case", desc: "How to think about unusual inputs" },
       { name: "Writing test scenarios from a spec", url: "https://www.guru99.com/test-scenario.html", desc: "From a contract/spec to a numbered test list" }
     ],
+    stackCheck: `<div class="sub-h">First-time stack check</div>
+      <ol style="margin:4px 0; padding-left:20px; font-size:14px; line-height:1.7">
+        <li>Open the <strong>Postman</strong> desktop app.</li>
+        <li>Click <strong>New</strong> (top-left) → <strong>HTTP Request</strong>.</li>
+        <li>Leave the method as <strong>GET</strong> (default). In the URL bar, paste: <code>https://api.github.com</code></li>
+        <li>Click the blue <strong>Send</strong> button on the right.</li>
+      </ol>
+      <p style="font-size:12.5px; color:var(--text-dim); margin-top:6px; font-style:italic">✓ You see a JSON response in the bottom panel = Postman works.</p>
+      <p style="font-size:13px; color:var(--text-dim); margin-top:6px"><em>Why GitHub's API?</em> Just something public that always responds. Later you'll send requests to your team's own API (<code>http://127.0.0.1:8000/subjects</code>) once the BE is running.</p>`,
     extra: `<div class="sub-h">Who to assign on an Issue</div>
       <div style="overflow-x:auto; background:var(--surface-2); border-radius:var(--radius-sm); margin-top:4px;">
         <table style="width:100%; border-collapse:collapse; font-size:13px">
@@ -1782,7 +1820,9 @@ const roleData = {
     tutorials: [
       { name: "Read PM card tutorials", url: "#", desc: "Click the PM card above for the PM reading list" },
       { name: "Read QA card tutorials", url: "#", desc: "Click the QA card above for the QA reading list" }
-    ]
+    ],
+    stackCheck: `<div class="sub-h">First-time stack check</div>
+      <p style="font-size:14px; margin:4px 0">Do both the PM and QA stack checks — see the PM card and QA card above.</p>`
   }
 };
 
@@ -1810,6 +1850,7 @@ document.querySelectorAll('.role-card').forEach(card => {
           return `<li>${nameHtml}${whatHtml}</li>`;
         }).join('')}
       </ul>
+      ${d.stackCheck || ''}
       <div class="sub-h">Tutorials &amp; references</div>
       <ul class="link-list">
         ${d.tutorials.map(t => `<li><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>${t.desc ? `<span class="link-desc">${t.desc}</span>` : ''}</li>`).join('')}
